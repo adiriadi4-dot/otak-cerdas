@@ -1073,7 +1073,6 @@ let daily=false;
 let activeCategory='';
 let sessionWrong=[];
 let earnedXPThisGame=0;
-let previousRankXP=0;
 let nameStatusTimeout=null;
 
 const today=()=>new Date().toLocaleDateString('en-CA');
@@ -1188,41 +1187,127 @@ for(let i=0;i<50;i++){
  BANK.math.push(makeQuestion(level,question,operation,options.map(String),options.map(String),options.indexOf(answer),'Periksa kembali operasi hitung dan hasilnya.','Check the arithmetic operation and its result.'));
 }
 
-/* BANK SOAL BAHASA: 50 SOAL */
-const wordPairs=[
-['besar','big','kecil','small'],['cepat','fast','lambat','slow'],
-['cerdas','clever','bodoh','foolish'],['indah','beautiful','jelek','ugly'],
-['berani','brave','takut','afraid'],['jujur','honest','curang','dishonest'],
-['rajin','diligent','malas','lazy'],['kuat','strong','lemah','weak'],
-['panas','hot','dingin','cold'],['terang','bright','gelap','dark'],
-['senang','happy','sedih','sad'],['awal','beginning','akhir','end'],
-['tinggi','tall','pendek','short'],['mudah','easy','sulit','difficult'],
-['ramah','friendly','kasar','rude'],['kaya','rich','miskin','poor'],
-['bersih','clean','kotor','dirty'],['luas','wide','sempit','narrow'],
-['aktif','active','pasif','passive'],['damai','peaceful','kacau','chaotic'],
-['hemat','thrifty','boros','wasteful'],['modern','modern','kuno','ancient'],
-['optimis','optimistic','pesimis','pessimistic'],['lembut','soft','keras','hard'],
-['segar','fresh','layu','wilted']
+/* BANK SOAL BAHASA: 50 SOAL (ANTONIM, SINONIM, ARTI KATA & KOSAKATA LANJUTAN) */
+const wordEntries=[
+ {id:'besar',en:'big',oppId:'kecil',oppEn:'small',synId:'raksasa',synEn:'huge',distractors:[{id:'sedang',en:'medium'},{id:'pendek',en:'short'},{id:'sempit',en:'narrow'}]},
+ {id:'cepat',en:'fast',oppId:'lambat',oppEn:'slow',synId:'kilat',synEn:'quick',distractors:[{id:'tenang',en:'calm'},{id:'ringan',en:'light'},{id:'stabil',en:'steady'}]},
+ {id:'cerdas',en:'clever',oppId:'bodoh',oppEn:'foolish',synId:'pintar',synEn:'smart',distractors:[{id:'rajin',en:'diligent'},{id:'berani',en:'brave'},{id:'jujur',en:'honest'}]},
+ {id:'indah',en:'beautiful',oppId:'buruk',oppEn:'ugly',synId:'elok',synEn:'lovely',distractors:[{id:'sederhana',en:'simple'},{id:'unik',en:'unique'},{id:'nyaman',en:'cozy'}]},
+ {id:'berani',en:'brave',oppId:'penakut',oppEn:'afraid',synId:'tangguh',synEn:'bold',distractors:[{id:'sabar',en:'patient'},{id:'teliti',en:'careful'},{id:'tenang',en:'calm'}]},
+ {id:'jujur',en:'honest',oppId:'curang',oppEn:'dishonest',synId:'tulus',synEn:'sincere',distractors:[{id:'tegas',en:'firm'},{id:'sopan',en:'polite'},{id:'bijak',en:'wise'}]},
+ {id:'rajin',en:'diligent',oppId:'malas',oppEn:'lazy',synId:'giat',synEn:'hardworking',distractors:[{id:'cekatan',en:'nimble'},{id:'fokus',en:'focused'},{id:'rapi',en:'neat'}]},
+ {id:'kuat',en:'strong',oppId:'lemah',oppEn:'weak',synId:'kokoh',synEn:'sturdy',distractors:[{id:'lentur',en:'flexible'},{id:'sehat',en:'healthy'},{id:'sigap',en:'alert'}]},
+ {id:'panas',en:'hot',oppId:'dingin',oppEn:'cold',synId:'terik',synEn:'warm',distractors:[{id:'sejuk',en:'cool'},{id:'lembap',en:'humid'},{id:'kering',en:'dry'}]},
+ {id:'terang',en:'bright',oppId:'gelap',oppEn:'dark',synId:'bercahaya',synEn:'radiant',distractors:[{id:'bening',en:'clear'},{id:'redup',en:'dim'},{id:'teduh',en:'shady'}]},
+ {id:'senang',en:'happy',oppId:'sedih',oppEn:'sad',synId:'gembira',synEn:'joyful',distractors:[{id:'lega',en:'relieved'},{id:'bangga',en:'proud'},{id:'puas',en:'pleased'}]},
+ {id:'awal',en:'beginning',oppId:'akhir',oppEn:'end',synId:'mulai',synEn:'start',distractors:[{id:'tengah',en:'middle'},{id:'proses',en:'process'},{id:'tahap',en:'stage'}]},
+ {id:'tinggi',en:'tall',oppId:'pendek',oppEn:'short',synId:'menjulang',synEn:'high',distractors:[{id:'ramping',en:'slender'},{id:'tegak',en:'upright'},{id:'landai',en:'gentle'}]},
+ {id:'mudah',en:'easy',oppId:'sulit',oppEn:'difficult',synId:'sederhana',synEn:'simple',distractors:[{id:'praktis',en:'practical'},{id:'jelas',en:'clear'},{id:'lancar',en:'smooth'}]},
+ {id:'ramah',en:'friendly',oppId:'kasar',oppEn:'rude',synId:'akrab',synEn:'warm',distractors:[{id:'santun',en:'courteous'},{id:'terbuka',en:'open'},{id:'humoris',en:'witty'}]},
+ /* KOSAKATA SULIT / TINGKAT LANJUT */
+ {id:'ambisius',en:'ambitious',oppId:'apatis',oppEn:'apathetic',synId:'bertekad',synEn:'driven',distractors:[{id:'skeptis',en:'skeptical'},{id:'pragmatis',en:'pragmatic'},{id:'kritis',en:'critical'}]},
+ {id:'gigih',en:'persistent',oppId:'mudah menyerah',oppEn:'quit-prone',synId:'ulet',synEn:'tenacious',distractors:[{id:'impulsif',en:'impulsive'},{id:'pasif',en:'passive'},{id:'ragu-ragu',en:'hesitant'}]},
+ {id:'skeptis',en:'skeptical',oppId:'mudah percaya',oppEn:'credulous',synId:'bimbang',synEn:'doubtful',distractors:[{id:'optimis',en:'optimistic'},{id:'yakin',en:'confident'},{id:'objektif',en:'objective'}]},
+ {id:'pragmatis',en:'pragmatic',oppId:'idealistis',oppEn:'idealistic',synId:'praktis',synEn:'practical',distractors:[{id:'abstrak',en:'abstract'},{id:'emosional',en:'emotional'},{id:'spekulatif',en:'speculative'}]},
+ {id:'empati',en:'empathy',oppId:'ketidakpedulian',oppEn:'indifference',synId:'kepedulian',synEn:'compassion',distractors:[{id:'ambisi',en:'ambition'},{id:'logika',en:'logic'},{id:'otoritas',en:'authority'}]},
+ {id:'efisien',en:'efficient',oppId:'boros',oppEn:'wasteful',synId:'hemat daya',synEn:'streamlined',distractors:[{id:'rumit',en:'complex'},{id:'lambat',en:'slow'},{id:'kaku',en:'rigid'}]},
+ {id:'transparan',en:'transparent',oppId:'tertutup',oppEn:'secretive',synId:'terbuka',synEn:'candid',distractors:[{id:'samar',en:'vague'},{id:'rahasia',en:'confidential'},{id:'kompleks',en:'intricate'}]},
+ {id:'kontroversial',en:'controversial',oppId:'mufakat',oppEn:'unanimous',synId:'debatable',synEn:'contentious',distractors:[{id:'lazim',en:'conventional'},{id:'mutlak',en:'absolute'},{id:'netral',en:'neutral'}]},
+ {id:'inklusif',en:'inclusive',oppId:'eksklusif',oppEn:'exclusive',synId:'merangkul',synEn:'all-embracing',distractors:[{id:'terbatas',en:'restricted'},{id:'khusus',en:'specialized'},{id:'mandiri',en:'independent'}]},
+ {id:'kritis',en:'critical',oppId:'pasrah',oppEn:'submissive',synId:'analitis',synEn:'analytical',distractors:[{id:'spontan',en:'spontaneous'},{id:'emosional',en:'emotional'},{id:'ringan',en:'casual'}]},
+ {id:'inovatif',en:'innovative',oppId:'konvensional',oppEn:'conventional',synId:'kreatif',synEn:'inventive',distractors:[{id:'tradisional',en:'traditional'},{id:'rutin',en:'routine'},{id:'baku',en:'standard'}]},
+ {id:'adaptif',en:'adaptive',oppId:'kaku',oppEn:'rigid',synId:'luwes',synEn:'flexible',distractors:[{id:'tetap',en:'fixed'},{id:'keras',en:'strict'},{id:'lamban',en:'sluggish'}]},
+ {id:'konsisten',en:'consistent',oppId:'tidak menentu',oppEn:'erratic',synId:'ajek',synEn:'steady',distractors:[{id:'berubah-ubah',en:'volatile'},{id:'acak',en:'random'},{id:'sesaat',en:'temporary'}]},
+ {id:'objektif',en:'objective',oppId:'subjektif',oppEn:'subjective',synId:'imparsial',synEn:'impartial',distractors:[{id:'pribadi',en:'personal'},{id:'memihak',en:'biased'},{id:'emosional',en:'sentimental'}]},
+ {id:'akurat',en:'accurate',oppId:'keliru',oppEn:'inaccurate',synId:'tepat',synEn:'exact',distractors:[{id:'perkiraan',en:'approximate'},{id:'kasar',en:'rough'},{id:'kabur',en:'blurry'}]}
 ];
 
-for(let i=0;i<50;i++){
- const level=i%6;
- const p=wordPairs[i%wordPairs.length];
- const reverse=i%2===1;
- const question=reverse?`What is the opposite of "${p[1]}"?`:`Apa lawan kata dari "${p[0]}"?`;
- const english=reverse?`What is the opposite of "${p[1]}"?`:`What is the opposite of "${p[1]}"?`;
- const correctId=reverse?p[0]:p[2];
- const correctEn=reverse?p[1]:p[3];
- const wrongId=reverse?[p[2],p[0],p[2]+'s']:[p[0],p[1],p[3]];
- const wrongEn=reverse?[p[3],p[1],p[3]+'s']:[p[1],p[2],p[3]];
- const idOptions=shuffle([correctId,...wrongId.filter(x=>x!==correctId).slice(0,3)]);
- const enOptions=idOptions.map(x=>{
-  if(x===correctId)return correctEn;
-  if(x===p[0])return p[1];
-  if(x===p[2])return p[3];
-  return x;
+function buildWordQuestion(index){
+ const level=index>=30?Math.min(5,3+(index%3)):(index%6);
+ const entry=wordEntries[index%wordEntries.length];
+ const type=index%3; // 0: lawan kata, 1: persamaan kata, 2: arti kata
+
+ let qId,qEn,correctId,correctEn,exId,exEn,forbiddenIds;
+
+ if(type===0){
+  qId=`Apa lawan kata dari "${entry.id}"?`;
+  qEn=`What is the opposite of "${entry.en}"?`;
+  correctId=entry.oppId;
+  correctEn=entry.oppEn;
+  exId=`Lawan kata dari "${entry.id}" adalah "${correctId}".`;
+  exEn=`The opposite of "${entry.en}" is "${correctEn}".`;
+  forbiddenIds=new Set([entry.id,entry.synId,correctId]);
+ }else if(type===1){
+  qId=`Apa persamaan kata (sinonim) dari "${entry.id}"?`;
+  qEn=`What is a synonym of "${entry.en}"?`;
+  correctId=entry.synId;
+  correctEn=entry.synEn;
+  exId=`Persamaan kata dari "${entry.id}" adalah "${correctId}".`;
+  exEn=`A synonym of "${entry.en}" is "${correctEn}".`;
+  forbiddenIds=new Set([entry.id,entry.oppId,correctId]);
+ }else{
+  const askEnglishMeaning=index%2===0;
+  if(askEnglishMeaning){
+   qId=`Apa padanan makna Inggris untuk kata "${entry.id}"?`;
+   qEn=`What is the English meaning of "${entry.id}"?`;
+   correctId=entry.en;
+   correctEn=entry.en;
+   exId=`Padanan makna "${entry.id}" adalah "${entry.en}".`;
+   exEn=`"${entry.id}" means "${entry.en}".`;
+   forbiddenIds=new Set([entry.id,entry.oppId,entry.synId,entry.oppEn,entry.synEn,correctEn]);
+  }else{
+   qId=`Apa padanan makna Indonesia untuk kata "${entry.en}"?`;
+   qEn=`What is the Indonesian meaning of "${entry.en}"?`;
+   correctId=entry.id;
+   correctEn=entry.id;
+   exId=`Padanan makna "${entry.en}" adalah "${entry.id}".`;
+   exEn=`"${entry.en}" means "${entry.id}".`;
+   forbiddenIds=new Set([entry.id,entry.en,entry.oppId,entry.synId,entry.oppEn,entry.synEn,correctId]);
+  }
+ }
+
+ const extraPool=[];
+ wordEntries.forEach(item=>{
+  if(item.id!==entry.id){
+   extraPool.push({id:item.id,en:item.en});
+   extraPool.push({id:item.oppId,en:item.oppEn});
+   extraPool.push({id:item.synId,en:item.synEn});
+  }
  });
- BANK.word.push(makeQuestion(level,reverse?`Apa lawan kata dari "${p[2]}"?`:question,english,idOptions,enOptions,idOptions.indexOf(correctId),`Lawan katanya adalah "${correctId}".`,`The opposite is "${correctEn}".`));
+
+ const candidates=shuffle([...entry.distractors,...extraPool]);
+ const picked=[];
+ const usedLabels=new Set(forbiddenIds);
+
+ for(const cand of candidates){
+  const labelId=type===2&&index%2===0?cand.en:cand.id;
+  const labelEn=type===2&&index%2===1?cand.id:cand.en;
+  if(
+   labelId && labelEn &&
+   !usedLabels.has(labelId) && !usedLabels.has(labelEn) &&
+   !picked.some(p=>p.id===labelId||p.en===labelEn)
+  ){
+   usedLabels.add(labelId);
+   usedLabels.add(labelEn);
+   picked.push({id:labelId,en:labelEn});
+   if(picked.length===3)break;
+  }
+ }
+
+ const allChoices=shuffle([
+  {id:correctId,en:correctEn,isCorrect:true},
+  ...picked.map(p=>({id:p.id,en:p.en,isCorrect:false}))
+ ]);
+
+ const optionsId=allChoices.map(c=>c.id);
+ const optionsEn=allChoices.map(c=>c.en);
+ const answerIndex=allChoices.findIndex(c=>c.isCorrect);
+
+ return makeQuestion(level,qId,qEn,optionsId,optionsEn,answerIndex,exId,exEn);
+}
+
+for(let i=0;i<50;i++){
+ BANK.word.push(buildWordQuestion(i));
 }
 
 /* PENGATURAN BAHASA */
@@ -1486,7 +1571,6 @@ function updateHome(){
  $('dailyStatus').textContent=stats.dailyDone===today()?translations[lang].dailyDone:'';
  $('dailyBtn').disabled=stats.dailyDone===today();
 
- const t=translations[lang];
  let achievements=[];
  if(stats.games>=1)achievements.push(lang==='id'?'🎮 Pemain Pertama':'🎮 First Game');
  if(stats.best>=50)achievements.push(lang==='id'?'⭐ Skor 50+':'⭐ Score 50+');
