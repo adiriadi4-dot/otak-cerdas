@@ -872,7 +872,7 @@ footer {
   <div class="brand">🧠 OTAK <span>CERDAS</span></div>
   <div class="tag" id="tagline">Asah Otakmu, Jadilah Juara!</div>
  </div>
- <button class="btn" id="langBtn" onclick="toggleLang()">🇬🇧 English</button>
+ <button class="btn" id="langBtn" onclick="toggleLang()">🌐 English</button>
 </header>
 
 <main id="home">
@@ -1308,7 +1308,7 @@ function getCategoryLabel(cat){
 function setText(id,key){$(id).textContent=translations[lang][key]}
 function toggleLang(){
  lang=lang==='id'?'en':'id';
- $('langBtn').textContent=lang==='id'?'🇬🇧 English':'🇮🇩 Indonesia';
+ $('langBtn').textContent=lang==='id'?'🌐 English':'🌐 Indonesia';
  const keys=[
  ['tagline','tagline'],['heroTitle','heroTitle'],['heroDesc','heroDesc'],
  ['labTotal','labTotal'],['labBest','labBest'],['labGames','labGames'],['labStreak','labStreak'],
