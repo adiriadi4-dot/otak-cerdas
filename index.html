@@ -4,335 +4,360 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#10152b">
+<meta name="theme-color" content="#0b1020">
+<meta name="description" content="OTAK CERDAS - Train Your Brain. Challenge Your Limits.">
 <title>OTAK CERDAS - Brain Challenge</title>
 <style>
-:root{
- --bg:#10152b;--card:#1a2340;--blue:#3987ff;
- --purple:#875bff;--text:#f5f7ff;--muted:#a6b1ce;
- --border:#303d60;
-}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#0b1020;--panel:#151d32;--panel2:#1c2741;--blue:#3b82f6;--purple:#8b5cf6;--text:#f8fafc;--muted:#94a3b8;--green:#22c55e;--red:#ef4444}
 *{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:Inter,Arial,sans-serif;
- min-height:100vh;
-}
-button{font:inherit;cursor:pointer}
-header{
- padding:18px 6%;display:flex;justify-content:space-between;
- align-items:center;border-bottom:1px solid var(--border);
-}
-.brand{font-size:21px;font-weight:900;color:white}
-.brand span{color:#65baff}
-.lang{
- border:1px solid var(--border);background:var(--card);
- color:white;padding:10px 15px;border-radius:12px;
-}
-.container{max-width:1100px;margin:auto;padding:28px 20px}
-.hero{
- background:linear-gradient(120deg,#253f79,#513a91);
- padding:35px;border-radius:25px;
- display:flex;align-items:center;justify-content:space-between;
- gap:20px;overflow:hidden;
-}
-.hero h1{font-size:clamp(27px,5vw,43px);margin:10px 0}
-.hero p{color:#e0e7ff;line-height:1.6}
-.hero-icon{font-size:100px}
-.tag{
- display:inline-block;background:#ffffff20;
- padding:7px 12px;border-radius:20px;font-size:12px;
-}
-.stats{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:15px;margin:22px 0;
-}
-.stat,.game,.panel{
- background:var(--card);border:1px solid var(--border);
- border-radius:18px;padding:20px;
-}
-.stat small{color:var(--muted)}
-.stat strong{display:block;font-size:25px;margin-top:9px}
-h2{font-size:21px}
-.games{
- display:grid;grid-template-columns:repeat(2,1fr);gap:15px;
-}
-.game{cursor:pointer;transition:.2s}
-.game:hover{transform:translateY(-4px);border-color:var(--blue)}
-.game-icon{font-size:36px}
-.game h3{margin:13px 0 7px}
-.game p{color:var(--muted);font-size:13px;line-height:1.5}
-.play{
- background:linear-gradient(90deg,var(--blue),var(--purple));
- color:white;border:0;border-radius:12px;
- padding:12px 17px;font-weight:bold;
-}
-.game .play{width:100%;margin-top:10px}
-.section-title{display:flex;justify-content:space-between;align-items:center}
-#quiz,#result{display:none}
-.panel{max-width:650px;margin:25px auto}
-.progress{
- height:8px;background:#35405e;border-radius:10px;
- overflow:hidden;margin:17px 0;
-}
-.progress div{height:100%;background:#54b5ff;width:0;transition:.3s}
-.question-meta{color:var(--muted);font-size:13px}
-.question{font-size:23px;line-height:1.5}
-.answers{display:grid;gap:10px;margin:20px 0}
-.answer{
- text-align:left;background:#273453;color:white;
- border:1px solid var(--border);border-radius:12px;
- padding:15px;
-}
-.answer:hover{border-color:#65baff}
-.answer.correct{background:#126044;border-color:#29c88b}
-.answer.wrong{background:#6b2938;border-color:#ff718b}
-.answer:disabled{cursor:default}
-.feedback{padding:12px;border-radius:10px;color:#b8d9ff}
-.actions{display:flex;gap:10px;flex-wrap:wrap}
-.actions button{flex:1}
-.back{
- background:transparent;border:1px solid var(--border);
- color:white;padding:12px;border-radius:12px;
-}
-.result{text-align:center;padding:35px 20px}
-.result .big{font-size:65px}
-.result h1{font-size:38px}
-footer{text-align:center;color:var(--muted);padding:35px 10px;font-size:12px}
-@media(min-width:700px){
- .games{grid-template-columns:repeat(4,1fr)}
-}
-@media(max-width:520px){
- .hero{padding:23px}
- .hero-icon{font-size:60px}
- .stats{gap:8px}
- .stat{padding:13px}
- .stat strong{font-size:20px}
- .stat small{font-size:11px}
- .container{padding:20px 14px}
-}
+body{margin:0;background:radial-gradient(circle at top right,#20204b 0,#0b1020 42%);color:var(--text);font-family:Inter,Arial,sans-serif;min-height:100vh}
+button,select{font:inherit}
+button{cursor:pointer;border:0}
+.container{width:min(1100px,92%);margin:auto;padding:28px 0 60px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:35px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;letter-spacing:.4px}
+.logo{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--purple));font-size:23px}
+.lang{background:var(--panel);color:white;border:1px solid #334155;padding:10px 15px;border-radius:12px}
+.hero{text-align:center;padding:22px 10px 30px}
+.eyebrow{color:#a5b4fc;font-weight:700;letter-spacing:2px;font-size:12px}
+h1{font-size:clamp(32px,6vw,58px);line-height:1.08;margin:13px 0;background:linear-gradient(90deg,#fff,#a5b4fc,#60a5fa);color:transparent;background-clip:text}
+.subtitle{color:var(--muted);line-height:1.7}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0 34px}
+.stat,.card,.gamebox,.resultbox{background:linear-gradient(145deg,#19233b,#111a2d);border:1px solid #293653;border-radius:20px;padding:20px}
+.stat{text-align:center}
+.stat strong{display:block;font-size:27px;margin-bottom:5px}
+.stat span{font-size:12px;color:var(--muted)}
+.section-title{font-size:21px;margin:30px 0 15px}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.category{background:linear-gradient(145deg,#1b2742,#121a2d);border:1px solid #2d3b5b;border-radius:18px;padding:20px;text-align:left;color:white;transition:.2s}
+.category:hover{transform:translateY(-4px);border-color:#718bff}
+.category .emoji{font-size:34px;display:block;margin-bottom:15px}
+.category strong{display:block;font-size:15px;margin-bottom:7px}
+.category small{color:var(--muted);line-height:1.5}
+.primary{background:linear-gradient(100deg,var(--blue),var(--purple));color:white;padding:13px 20px;border-radius:12px;font-weight:800}
+.secondary{background:#273550;color:white;padding:12px 18px;border-radius:12px;font-weight:700}
+.gamebox{max-width:720px;margin:20px auto;padding:clamp(18px,4vw,30px)}
+.game-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+.timer{font-size:22px;font-weight:900;color:#fbbf24;background:#302a21;padding:9px 15px;border-radius:12px}
+.timer.danger{color:#fca5a5;background:#451f2a}
+.progress{height:8px;background:#293550;border-radius:20px;overflow:hidden;margin:20px 0}
+.progress>div{height:100%;background:linear-gradient(90deg,var(--blue),var(--purple));width:0;transition:width .2s}
+.question{font-size:clamp(20px,4vw,27px);font-weight:800;line-height:1.45;margin:25px 0}
+.options{display:grid;gap:11px}
+.option{width:100%;text-align:left;padding:15px 17px;border-radius:13px;background:#202c46;color:white;border:1px solid #344563;font-weight:600}
+.option:hover:not(:disabled){border-color:#8b9cff;background:#293858}
+.option.correct{background:#123c32;border-color:var(--green)}
+.option.wrong{background:#48232d;border-color:var(--red)}
+.option:disabled{cursor:default}
+.feedback{margin-top:18px;padding:15px;border-radius:13px;background:#202c46;line-height:1.6;color:#dbeafe}
+.feedback.good{border:1px solid #22c55e}
+.feedback.bad{border:1px solid #ef4444}
+.game-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px}
+.resultbox{text-align:center;max-width:650px;margin:25px auto}
+.result-score{font-size:60px;font-weight:900;background:linear-gradient(90deg,#60a5fa,#c4b5fd);color:transparent;background-clip:text;margin:15px}
+.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}
+.result-grid div{background:#202c46;padding:15px;border-radius:13px}
+.result-grid strong{display:block;font-size:23px}
+.result-grid small{color:var(--muted)}
+.settings{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.settings label{font-size:12px;color:var(--muted);display:block;margin-bottom:7px}
+.settings select{width:100%;padding:12px;border-radius:11px;background:#202c46;color:white;border:1px solid #405171}
+.hidden{display:none!important}
+.note{color:var(--muted);font-size:12px;line-height:1.6;margin-top:15px}
+footer{text-align:center;color:#64748b;font-size:12px;margin-top:45px}
+@media(max-width:760px){.categories{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.container{padding-top:18px}.stats{gap:8px}.stat{padding:14px 7px}.stat strong{font-size:21px}.stat span{font-size:10px}.categories{gap:9px}.category{padding:15px}.settings{grid-template-columns:1fr}.result-grid{gap:7px}.result-grid div{padding:11px 5px}}
 </style>
 </head>
 <body>
-
-<header>
- <div class="brand">🧠 OTAK <span>CERDAS</span></div>
- <button class="lang" onclick="toggleLanguage()" id="lang">🇬🇧 English</button>
+<div class="container">
+<header class="topbar">
+  <div class="brand"><div class="logo">🧠</div><span>OTAK CERDAS</span></div>
+  <button class="lang" id="langBtn" onclick="toggleLanguage()">🇬🇧 English</button>
 </header>
 
-<main class="container">
+<main id="home">
+  <section class="hero">
+    <div class="eyebrow" data-i="eyebrow">BRAIN TRAINING EXPERIENCE</div>
+    <h1 data-i="title">Asah Otakmu, Jadilah Juara!</h1>
+    <p class="subtitle" data-i="subtitle">Latih kemampuan berpikir, pecahkan tantangan, dan jadilah lebih cerdas setiap hari.</p>
+  </section>
 
-<section id="home">
- <div class="hero">
-  <div>
-   <span class="tag" id="tag">BRAIN TRAINING PLATFORM</span>
-   <h1 id="headline">Asah Otakmu.<br>Jadilah Juara!</h1>
-   <p id="description">Uji kemampuan, pecahkan tantangan, dan tingkatkan kecerdasanmu setiap hari.</p>
-   <button class="play" onclick="document.getElementById('gamesTitle').scrollIntoView({behavior:'smooth'})" id="startBtn">Mulai Bermain →</button>
+  <section class="stats">
+    <div class="stat"><strong id="totalScore">0</strong><span data-i="totalScore">TOTAL SKOR</span></div>
+    <div class="stat"><strong id="bestScore">0</strong><span data-i="bestScore">REKOR TERBAIK</span></div>
+    <div class="stat"><strong id="gamesPlayed">0</strong><span data-i="gamesPlayed">JUMLAH PERMAINAN</span></div>
+  </section>
+
+  <h2 class="section-title" data-i="choose">Pilih Tantanganmu</h2>
+  <div class="categories">
+    <button class="category" onclick="startGame('general')"><span class="emoji">🌍</span><strong data-i="general">Pengetahuan Umum</strong><small data-i="generalDesc">Uji wawasan dan pengetahuanmu.</small></button>
+    <button class="category" onclick="startGame('logic')"><span class="emoji">🧩</span><strong data-i="logic">Tebak Logika</strong><small data-i="logicDesc">Pecahkan teka-teki dan pola.</small></button>
+    <button class="category" onclick="startGame('math')"><span class="emoji">🔢</span><strong data-i="math">Matematika Cepat</strong><small data-i="mathDesc">Uji kecepatan berhitung.</small></button>
+    <button class="category" onclick="startGame('word')"><span class="emoji">🔤</span><strong data-i="word">Tebak Kata</strong><small data-i="wordDesc">Asah kosakata dan kemampuan bahasa.</small></button>
   </div>
-  <div class="hero-icon">🧠</div>
- </div>
-
- <div class="stats">
-  <div class="stat"><small id="scoreLabel">Total Skor</small><strong id="totalScore">0</strong></div>
-  <div class="stat"><small id="bestLabel">Rekor Terbaik</small><strong id="bestScore">0</strong></div>
-  <div class="stat"><small id="playedLabel">Permainan</small><strong id="played">0</strong></div>
- </div>
-
- <div class="section-title">
-  <h2 id="gamesTitle">🎮 Pilih Permainan</h2>
- </div>
-
- <div class="games">
-  <div class="game" onclick="startGame('general')">
-   <div class="game-icon">🌍</div>
-   <h3 id="g1">Pengetahuan Umum</h3>
-   <p id="d1">Jelajahi ilmu pengetahuan dunia.</p>
-   <button class="play" id="p1">Main Sekarang →</button>
-  </div>
-  <div class="game" onclick="startGame('logic')">
-   <div class="game-icon">🧩</div>
-   <h3 id="g2">Tebak Logika</h3>
-   <p id="d2">Uji kemampuan berpikir dan logikamu.</p>
-   <button class="play" id="p2">Main Sekarang →</button>
-  </div>
-  <div class="game" onclick="startGame('math')">
-   <div class="game-icon">🔢</div>
-   <h3 id="g3">Matematika Cepat</h3>
-   <p id="d3">Tantang kecepatan berhitungmu.</p>
-   <button class="play" id="p3">Main Sekarang →</button>
-  </div>
-  <div class="game" onclick="startGame('word')">
-   <div class="game-icon">💡</div>
-   <h3 id="g4">Tebak Kata</h3>
-   <p id="d4">Uji kosakata dan pengetahuan bahasa.</p>
-   <button class="play" id="p4">Main Sekarang →</button>
-  </div>
- </div>
-</section>
-
-<section id="quiz" class="panel">
- <button class="back" onclick="goHome()" id="back">← Kembali</button>
- <p class="question-meta" id="category">BRAIN CHALLENGE</p>
- <div class="progress"><div id="bar"></div></div>
- <p class="question-meta" id="counter"></p>
- <h2 class="question" id="question"></h2>
- <div class="answers" id="answers"></div>
- <div class="feedback" id="feedback"></div>
- <button class="play" style="width:100%;display:none" id="next" onclick="nextQuestion()">Berikutnya →</button>
-</section>
-
-<section id="result" class="panel result">
- <div class="big">🏆</div>
- <h1 id="finished">Hebat! Permainan Selesai</h1>
- <p id="resultText">Skor kamu:</p>
- <h1 id="finalScore">0</h1>
- <p id="resultMessage"></p>
- <button class="play" onclick="goHome()" id="homeBtn">Kembali ke Beranda</button>
-</section>
-
+  <p class="note" data-i="homeNote">Pilih kategori untuk memulai. Setiap permainan mengambil soal secara acak dari bank soal.</p>
 </main>
 
-<footer>© 2026 OTAK CERDAS · Train Your Brain, Challenge Your Limits.</footer>
+<section id="quiz" class="hidden">
+  <div class="gamebox">
+    <div class="game-head">
+      <span id="categoryName">Kategori</span>
+      <span id="questionCount">1 / 5</span>
+      <span class="timer" id="timer">15s</span>
+    </div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <div class="game-head">
+      <span id="difficultyLabel">Beginner</span>
+      <span><span data-i="scoreLabel">Skor:</span> <strong id="currentScore">0</strong></span>
+    </div>
+    <div class="question" id="questionText"></div>
+    <div class="options" id="options"></div>
+    <div id="feedback" class="hidden"></div>
+    <div class="game-actions">
+      <button class="secondary" onclick="goHome()" data-i="exit">Keluar</button>
+      <button class="primary hidden" id="nextBtn" onclick="nextQuestion()" data-i="next">Soal Berikutnya →</button>
+    </div>
+  </div>
+</section>
+
+<section id="result" class="hidden">
+  <div class="resultbox">
+    <div style="font-size:48px">🏆</div>
+    <h2 data-i="finished">Permainan Selesai!</h2>
+    <p class="subtitle" id="resultMessage">Kerja bagus!</p>
+    <div class="result-score" id="finalScore">0</div>
+    <p data-i="earned">SKOR YANG DIPEROLEH</p>
+    <div class="result-grid">
+      <div><strong id="correctCount">0</strong><small data-i="correct">Benar</small></div>
+      <div><strong id="wrongCount">0</strong><small data-i="wrong">Salah / Terlewat</small></div>
+      <div><strong id="accuracy">0%</strong><small data-i="accuracy">Akurasi</small></div>
+    </div>
+    <p class="note" id="resultDetail"></p>
+    <button class="primary" onclick="goHome()" data-i="home">Kembali ke Beranda</button>
+  </div>
+</section>
+<footer>© <span id="year"></span> OTAK CERDAS · Train Your Brain. Challenge Your Limits.</footer>
+</div>
 
 <script>
-let language='id',questions=[],current=0,score=0,answered=false;
-
-const bank={
- general:[
- {id:"Apa ibu kota Jepang?",en:"What is the capital of Japan?",a:["Tokyo","Seoul","Beijing","Bangkok"],b:["Tokyo","Seoul","Beijing","Bangkok"],correct:0,ex:"Tokyo adalah ibu kota Jepang."},
- {id:"Planet terbesar di tata surya?",en:"What is the largest planet in our solar system?",a:["Mars","Jupiter","Venus","Bumi"],b:["Mars","Jupiter","Venus","Earth"],correct:1,ex:"Jupiter adalah planet terbesar."},
- {id:"Berapa jumlah benua di dunia?",en:"How many continents are there?",a:["5","6","7","8"],b:["5","6","7","8"],correct:2,ex:"Secara umum dikenal tujuh benua."},
- {id:"Siapa yang menciptakan teori relativitas?",en:"Who developed the theory of relativity?",a:["Newton","Einstein","Darwin","Tesla"],b:["Newton","Einstein","Darwin","Tesla"],correct:1,ex:"Albert Einstein mengembangkan teori relativitas."}
- ],
- logic:[
- {id:"Lanjutkan pola: 2, 4, 6, 8, ...",en:"Continue the pattern: 2, 4, 6, 8, ...",a:["9","10","12","14"],b:["9","10","12","14"],correct:1,ex:"Pola bertambah dua."},
- {id:"Lanjutkan pola: 1, 1, 2, 3, 5, ...",en:"Continue the pattern: 1, 1, 2, 3, 5, ...",a:["6","7","8","9"],b:["6","7","8","9"],correct:2,ex:"Deret Fibonacci: 3 + 5 = 8."},
- {id:"Jika semua kucing adalah hewan, apakah semua hewan adalah kucing?",en:"If all cats are animals, are all animals cats?",a:["Ya","Tidak","Selalu","Mungkin"],b:["Yes","No","Always","Maybe"],correct:1,ex:"Tidak semua hewan adalah kucing."},
- {id:"Mana yang berbeda: 2, 4, 6, 9?",en:"Which is different: 2, 4, 6, 9?",a:["2","4","6","9"],b:["2","4","6","9"],correct:3,ex:"9 adalah bilangan ganjil."}
- ],
- math:[
- {id:"12 + 15 = ?",en:"12 + 15 = ?",a:["25","26","27","28"],b:["25","26","27","28"],correct:2,ex:"12 + 15 = 27."},
- {id:"9 × 8 = ?",en:"9 × 8 = ?",a:["63","72","81","64"],b:["63","72","81","64"],correct:1,ex:"9 × 8 = 72."},
- {id:"144 ÷ 12 = ?",en:"144 ÷ 12 = ?",a:["10","11","12","14"],b:["10","11","12","14"],correct:2,ex:"144 dibagi 12 adalah 12."},
- {id:"25% dari 200 adalah?",en:"What is 25% of 200?",a:["25","40","50","75"],b:["25","40","50","75"],correct:2,ex:"25% × 200 = 50."}
- ],
- word:[
- {id:"Apa lawan kata 'besar'?",en:"What is the opposite of 'big'?",a:["Tinggi","Kecil","Panjang","Lebar"],b:["Tall","Small","Long","Wide"],correct:1,ex:"Lawan kata besar adalah kecil."},
- {id:"Apa bahasa Inggris dari 'buku'?",en:"What is the Indonesian word for 'book'?",a:["Meja","Pensil","Buku","Kursi"],b:["Table","Pencil","Buku","Chair"],correct:2,ex:"Book berarti buku."},
- {id:"Sinonim kata 'cerdas' adalah?",en:"A synonym of 'intelligent' is?",a:["Pintar","Malas","Lambat","Lemah"],b:["Smart","Lazy","Slow","Weak"],correct:0,ex:"Cerdas memiliki arti pintar."},
- {id:"Apa arti kata 'beautiful'?",en:"What does 'beautiful' mean?",a:["Buruk","Indah","Cepat","Kecil"],b:["Ugly","Beautiful","Fast","Small"],correct:1,ex:"Beautiful berarti indah atau cantik."}
- ]
-};
-
 const translations={
- en:{
- tag:"BRAIN TRAINING PLATFORM",headline:"Train Your Brain.<br>Be a Champion!",
- description:"Test your skills, solve challenges, and improve your knowledge every day.",
- startBtn:"Start Playing →",scoreLabel:"Total Score",bestLabel:"Best Record",playedLabel:"Games Played",gamesTitle:"🎮 Choose Your Game",
- names:["General Knowledge","Logic Puzzle","Math Challenge","Word Puzzle"],
- desc:["Explore knowledge about the world.","Test your thinking and logic.","Challenge your calculation speed.","Test your vocabulary and language skills."],
- play:"Play Now →",back:"← Back",next:"Next Question →",finished:"Amazing! Game Completed",
- resultText:"Your score:",message:"Keep practicing and challenge yourself!",homeBtn:"Back to Home"
- },
- id:{
- tag:"PLATFORM ASAH OTAK",headline:"Asah Otakmu.<br>Jadilah Juara!",
- description:"Uji kemampuan, pecahkan tantangan, dan tingkatkan kecerdasanmu setiap hari.",
- startBtn:"Mulai Bermain →",scoreLabel:"Total Skor",bestLabel:"Rekor Terbaik",playedLabel:"Permainan",gamesTitle:"🎮 Pilih Permainan",
- names:["Pengetahuan Umum","Tebak Logika","Matematika Cepat","Tebak Kata"],
- desc:["Jelajahi ilmu pengetahuan dunia.","Uji kemampuan berpikir dan logikamu.","Tantang kecepatan berhitungmu.","Uji kosakata dan pengetahuan bahasa."],
- play:"Main Sekarang →",back:"← Kembali",next:"Berikutnya →",finished:"Hebat! Permainan Selesai",
- resultText:"Skor kamu:",message:"Terus berlatih dan tingkatkan kemampuanmu!",homeBtn:"Kembali ke Beranda"
- }
+id:{
+eyebrow:"BRAIN TRAINING EXPERIENCE",title:"Asah Otakmu, Jadilah Juara!",
+subtitle:"Latih kemampuan berpikir, pecahkan tantangan, dan jadilah lebih cerdas setiap hari.",
+totalScore:"TOTAL SKOR",bestScore:"REKOR TERBAIK",gamesPlayed:"JUMLAH PERMAINAN",
+choose:"Pilih Tantanganmu",general:"Pengetahuan Umum",logic:"Tebak Logika",math:"Matematika Cepat",word:"Tebak Kata",
+generalDesc:"Uji wawasan dan pengetahuanmu.",logicDesc:"Pecahkan teka-teki dan pola.",mathDesc:"Uji kecepatan berhitung.",wordDesc:"Asah kosakata dan kemampuan bahasa.",
+homeNote:"Pilih kategori untuk memulai. Setiap permainan mengambil soal secara acak dari bank soal.",
+scoreLabel:"Skor:",exit:"Keluar",next:"Soal Berikutnya →",finished:"Permainan Selesai!",earned:"SKOR YANG DIPEROLEH",correct:"Benar",wrong:"Salah / Terlewat",accuracy:"Akurasi",home:"Kembali ke Beranda",
+timeUp:"Waktu habis!",right:"Benar! Hebat!",incorrect:"Belum tepat.",answer:"Jawaban yang benar:",explanation:"Penjelasan:",great:"Luar biasa! Pertahankan kemampuanmu.",good:"Bagus! Terus berlatih agar makin hebat.",practice:"Tetap semangat! Latihan membuat kemampuanmu meningkat.",
+resultDetail:"Kamu menjawab {c} dari {n} soal dengan benar. Waktu pengerjaan: {t} detik.",
+levels:["Pemula","Mudah","Menengah","Sulit","Ahli","Master"],manual:"Pilih tingkat",adaptive:"Adaptif otomatis",modeManual:"Pilih sendiri",modeAdaptive:"Adaptif otomatis",
+level:"Tingkat kesulitan",mode:"Mode permainan",question:"Soal",seconds:"detik",timer:"Waktu",random:"Soal acak",levelOf:"Tingkat"
+},
+en:{
+eyebrow:"BRAIN TRAINING EXPERIENCE",title:"Train Your Brain. Become a Champion!",
+subtitle:"Improve your thinking, solve challenges, and become smarter every day.",
+totalScore:"TOTAL SCORE",bestScore:"BEST RECORD",gamesPlayed:"GAMES PLAYED",
+choose:"Choose Your Challenge",general:"General Knowledge",logic:"Logic Puzzles",math:"Math Challenge",word:"Word Puzzles",
+generalDesc:"Test your knowledge and awareness.",logicDesc:"Solve puzzles and patterns.",mathDesc:"Test your calculation speed.",wordDesc:"Improve your vocabulary and language skills.",
+homeNote:"Choose a category to begin. Every game randomly selects questions from the question bank.",
+scoreLabel:"Score:",exit:"Exit",next:"Next Question →",finished:"Game Completed!",earned:"SCORE EARNED",correct:"Correct",wrong:"Wrong / Skipped",accuracy:"Accuracy",home:"Back to Home",
+timeUp:"Time is up!",right:"Correct! Excellent!",incorrect:"Not quite.",answer:"Correct answer:",explanation:"Explanation:",great:"Excellent! Keep up the great work.",good:"Good job! Keep practicing to improve.",practice:"Keep going! Practice makes you better.",
+resultDetail:"You answered {c} out of {n} questions correctly. Time taken: {t} seconds.",
+levels:["Beginner","Easy","Intermediate","Hard","Expert","Master"],manual:"Choose level",adaptive:"Automatic adaptive",modeManual:"Manual selection",modeAdaptive:"Adaptive mode",
+level:"Difficulty level",mode:"Game mode",question:"Questions",seconds:"seconds",timer:"Time",random:"Random questions",levelOf:"Level"
+}};
+let lang="id",currentGame="",questions=[],index=0,score=0,correct=0,wrong=0,secondsUsed=0,timeLeft=15,timerId=null,locked=false,mode="adaptive",selectedLevel=0,adaptiveLevel=0;
+const LEVELS=["beginner","easy","intermediate","hard","expert","master"];
+const names={general:{id:"Pengetahuan Umum",en:"General Knowledge"},logic:{id:"Tebak Logika",en:"Logic Puzzles"},math:{id:"Matematika Cepat",en:"Math Challenge"},word:{id:"Tebak Kata",en:"Word Puzzles"}};
+
+/* BANK SOAL: Setiap pertanyaan memiliki terjemahan Indonesia dan Inggris. */
+const BANK={
+general:[
+{l:0,q:"Planet tempat manusia tinggal adalah ...",e:"Which planet do humans live on?",o:["Mars","Bumi","Venus","Jupiter"],oe:["Mars","Earth","Venus","Jupiter"],a:1,x:"Bumi adalah planet ketiga dari Matahari.",xe:"Earth is the third planet from the Sun."},
+{l:0,q:"Hewan yang dikenal sebagai raja hutan adalah ...",e:"Which animal is known as the king of the jungle?",o:["Harimau","Gajah","Singa","Zebra"],oe:["Tiger","Elephant","Lion","Zebra"],a:2,x:"Singa sering dijuluki raja hutan.",xe:"The lion is often called the king of the jungle."},
+{l:1,q:"Berapa jumlah hari dalam satu minggu?",e:"How many days are there in a week?",o:["5","6","7","8"],oe:["5","6","7","8"],a:2,x:"Satu minggu terdiri dari tujuh hari.",xe:"A week consists of seven days."},
+{l:1,q:"Samudra terbesar di dunia adalah ...",e:"What is the largest ocean in the world?",o:["Atlantik","Pasifik","Hindia","Arktik"],oe:["Atlantic","Pacific","Indian","Arctic"],a:1,x:"Samudra Pasifik adalah samudra terluas.",xe:"The Pacific Ocean is the largest ocean."},
+{l:2,q:"Gas yang paling banyak terdapat di atmosfer Bumi adalah ...",e:"Which gas is most abundant in Earth's atmosphere?",o:["Oksigen","Karbon dioksida","Nitrogen","Hidrogen"],oe:["Oxygen","Carbon dioxide","Nitrogen","Hydrogen"],a:2,x:"Sekitar 78% atmosfer Bumi terdiri dari nitrogen.",xe:"About 78% of Earth's atmosphere is nitrogen."},
+{l:3,q:"Organ tubuh manusia yang memompa darah adalah ...",e:"Which human organ pumps blood?",o:["Paru-paru","Jantung","Ginjal","Hati"],oe:["Lungs","Heart","Kidneys","Liver"],a:1,x:"Jantung memompa darah ke seluruh tubuh.",xe:"The heart pumps blood throughout the body."},
+{l:4,q:"Unsur kimia dengan simbol Au adalah ...",e:"Which chemical element has the symbol Au?",o:["Perak","Emas","Aluminium","Tembaga"],oe:["Silver","Gold","Aluminium","Copper"],a:1,x:"Au berasal dari nama Latin aurum.",xe:"Au comes from the Latin name aurum."},
+{l:5,q:"Ilmu yang mempelajari fosil disebut ...",e:"What is the study of fossils called?",o:["Geologi","Paleontologi","Meteorologi","Ekologi"],oe:["Geology","Paleontology","Meteorology","Ecology"],a:1,x:"Paleontologi mempelajari kehidupan masa lampau melalui fosil.",xe:"Paleontology studies ancient life through fossils."}
+],
+logic:[
+{l:0,q:"Apa angka berikutnya: 2, 4, 6, 8, ...?",e:"What comes next: 2, 4, 6, 8, ...?",o:["9","10","11","12"],oe:["9","10","11","12"],a:1,x:"Pola bertambah 2 setiap langkah.",xe:"The pattern increases by 2 each time."},
+{l:0,q:"Jika semua kucing punya ekor, maka kucing bernama Mimi ...",e:"If all cats have tails, then a cat named Mimi ...",o:["Punya ekor","Tidak punya ekor","Punya sayap","Tidak berkaki"],oe:["Has a tail","Has no tail","Has wings","Has no legs"],a:0,x:"Mimi adalah kucing, jadi ia memiliki ekor.",xe:"Mimi is a cat, so it has a tail."},
+{l:1,q:"Apa angka berikutnya: 1, 3, 6, 10, ...?",e:"What comes next: 1, 3, 6, 10, ...?",o:["12","13","15","16"],oe:["12","13","15","16"],a:2,x:"Pola bertambah 2, 3, 4, lalu 5.",xe:"The increments are 2, 3, 4, then 5."},
+{l:1,q:"Ada 3 apel. Kamu mengambil 2. Berapa apel yang kamu miliki?",e:"There are 3 apples. You take 2. How many do you have?",o:["1","2","3","5"],oe:["1","2","3","5"],a:1,x:"Kamu mengambil 2 apel, jadi kamu memiliki 2 apel.",xe:"You took 2 apples, so you have 2 apples."},
+{l:2,q:"Semua mawar adalah bunga. Sebagian bunga berwarna merah. Kesimpulan yang pasti adalah ...",e:"All roses are flowers. Some flowers are red. What must be true?",o:["Semua mawar merah","Semua bunga mawar","Mawar termasuk bunga","Tidak ada mawar merah"],oe:["All roses are red","All flowers are roses","Roses are flowers","No roses are red"],a:2,x:"Pernyataan pertama memastikan mawar termasuk bunga.",xe:"The first statement establishes that roses are flowers."},
+{l:3,q:"Jika kemarin adalah dua hari sebelum Jumat, hari ini adalah ...",e:"If yesterday was two days before Friday, today is ...",o:["Rabu","Kamis","Jumat","Sabtu"],oe:["Wednesday","Thursday","Friday","Saturday"],a:1,x:"Dua hari sebelum Jumat adalah Rabu. Jika kemarin Rabu, hari ini Kamis.",xe:"Two days before Friday is Wednesday. If yesterday was Wednesday, today is Thursday."},
+{l:4,q:"Pola huruf: A, C, F, J, O, ... Huruf berikutnya adalah ...",e:"Letter pattern: A, C, F, J, O, ... What is next?",o:["S","T","U","V"],oe:["S","T","U","V"],a:2,x:"Lompatan bertambah 1: +2, +3, +4, +5, lalu +6. Hasilnya U.",xe:"The jumps increase: +2, +3, +4, +5, then +6. The answer is U."},
+{l:5,q:"Jika 5 mesin membuat 5 benda dalam 5 menit, berapa waktu yang dibutuhkan 100 mesin untuk membuat 100 benda?",e:"If 5 machines make 5 items in 5 minutes, how long do 100 machines need to make 100 items?",o:["5 menit","20 menit","100 menit","500 menit"],oe:["5 minutes","20 minutes","100 minutes","500 minutes"],a:0,x:"Setiap mesin membuat satu benda dalam 5 menit. Seratus mesin bekerja bersamaan.",xe:"Each machine makes one item in 5 minutes. All 100 machines work simultaneously."}
+],
+math:[
+{l:0,q:"Berapa hasil 7 + 5?",e:"What is 7 + 5?",o:["10","11","12","13"],oe:["10","11","12","13"],a:2,x:"7 + 5 = 12.",xe:"7 + 5 = 12."},
+{l:0,q:"Berapa hasil 9 × 2?",e:"What is 9 × 2?",o:["16","18","20","22"],oe:["16","18","20","22"],a:1,x:"9 dikali 2 sama dengan 18.",xe:"9 multiplied by 2 equals 18."},
+{l:1,q:"Berapa hasil 36 ÷ 4?",e:"What is 36 ÷ 4?",o:["7","8","9","10"],oe:["7","8","9","10"],a:2,x:"36 dibagi 4 sama dengan 9.",xe:"36 divided by 4 equals 9."},
+{l:1,q:"Berapa 25% dari 80?",e:"What is 25% of 80?",o:["10","15","20","25"],oe:["10","15","20","25"],a:2,x:"25% sama dengan seperempat. 80 ÷ 4 = 20.",xe:"25% is one quarter. 80 ÷ 4 = 20."},
+{l:2,q:"Jika x + 8 = 21, berapa nilai x?",e:"If x + 8 = 21, what is x?",o:["11","12","13","14"],oe:["11","12","13","14"],a:2,x:"x = 21 - 8 = 13.",xe:"x = 21 - 8 = 13."},
+{l:3,q:"Berapa hasil 15² - 10²?",e:"What is 15² - 10²?",o:["100","115","125","150"],oe:["100","115","125","150"],a:2,x:"225 - 100 = 125.",xe:"225 - 100 = 125."},
+{l:4,q:"Jika 3x - 7 = 20, nilai x adalah ...",e:"If 3x - 7 = 20, what is x?",o:["7","8","9","10"],oe:["7","8","9","10"],a:2,x:"3x = 27, sehingga x = 9.",xe:"3x = 27, so x = 9."},
+{l:5,q:"Sebuah bilangan naik 20%, lalu turun 20%. Perubahan akhirnya adalah ...",e:"A number increases by 20%, then decreases by 20%. What is the final change?",o:["Tetap","Turun 4%","Naik 4%","Turun 2%"],oe:["No change","Down 4%","Up 4%","Down 2%"],a:1,x:"100 menjadi 120, lalu 20% dari 120 dikurangi menjadi 96. Turun 4%.",xe:"100 becomes 120, then decreases by 24 to 96. The net change is -4%."}
+],
+word:[
+{l:0,q:"Lawan kata dari 'besar' adalah ...",e:"What is the opposite of 'big'?",o:["Tinggi","Kecil","Panjang","Lebar"],oe:["Tall","Small","Long","Wide"],a:1,x:"Lawan kata besar adalah kecil.",xe:"The opposite of big is small."},
+{l:0,q:"Manakah yang merupakan nama buah?",e:"Which one is a fruit?",o:["Kursi","Apel","Buku","Meja"],oe:["Chair","Apple","Book","Table"],a:1,x:"Apel adalah buah.",xe:"An apple is a fruit."},
+{l:1,q:"Susun huruf 'B-U-K-U' menjadi sebuah kata ...",e:"Arrange the letters 'B-O-O-K' into a word ...",o:["Kuku","Buku","Buka","Kubu"],oe:["Kook","Book","Bake","Cube"],a:1,x:"Huruf B-U-K-U membentuk kata buku.",xe:"The letters form the word book."},
+{l:1,q:"Sinonim kata 'cerdas' adalah ...",e:"Which word is a synonym for 'smart'?",o:["Malas","Pintar","Lambat","Lemah"],oe:["Lazy","Intelligent","Slow","Weak"],a:1,x:"Cerdas memiliki arti pintar atau pandai.",xe:"Smart means intelligent or clever."},
+{l:2,q:"Kata yang tidak sekelompok: merah, biru, hijau, meja.",e:"Which word does not belong: red, blue, green, table?",o:["Merah","Biru","Hijau","Meja"],oe:["Red","Blue","Green","Table"],a:3,x:"Tiga kata pertama adalah warna, sedangkan meja adalah benda.",xe:"The first three are colors; a table is an object."},
+{l:3,q:"Lengkapi peribahasa: 'Ada udang di balik ...'",e:"Complete the Indonesian saying: 'Ada udang di balik ...'",o:["Batu","Pintu","Laut","Rumah"],oe:["Stone","Door","Sea","House"],a:0,x:"Peribahasa lengkapnya adalah ada udang di balik batu.",xe:"The complete Indonesian saying is 'ada udang di balik batu'."},
+{l:4,q:"Jika kata 'BUKU' dibalik urutannya, hasilnya ...",e:"If the word 'BOOK' is reversed, what do you get?",o:["UKUB","KUBU","UBUK","BUKU"],oe:["KOOB","OBOK","BOOK","BO KO"],a:0,x:"Urutan huruf B-U-K-U dari belakang menjadi U-K-U-B.",xe:"Reversing B-U-K-U gives U-K-U-B."},
+{l:5,q:"Pilih kata yang paling tepat: 'Ia tetap tenang meskipun menghadapi situasi yang ...'",e:"Choose the best word: 'She remained calm despite facing a ... situation.'",o:["Mudah","Menegangkan","Biasa","Menyenangkan"],oe:["Easy","Tense","Ordinary","Pleasant"],a:1,x:"Menegangkan paling sesuai dengan konteks tetap tenang dalam situasi sulit.",xe:"Tense best fits the context of remaining calm in a difficult situation."}
+]
 };
 
-function updateStats(){
- document.getElementById('totalScore').textContent=localStorage.total||0;
- document.getElementById('bestScore').textContent=localStorage.best||0;
- document.getElementById('played').textContent=localStorage.played||0;
-}
+function t(key){return translations[lang][key]||key}
+function show(id){["home","quiz","result"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id))}
 function toggleLanguage(){
- language=language==='id'?'en':'id';
- const t=translations[language];
- document.documentElement.lang=language;
- document.getElementById('lang').textContent=language==='id'?'🇬🇧 English':'🇮🇩 Indonesia';
- ['tag','description','startBtn','scoreLabel','bestLabel','playedLabel','gamesTitle','back','finished','resultText','homeBtn'].forEach(k=>document.getElementById(k).textContent=t[k]);
- document.getElementById('headline').innerHTML=t.headline;
- for(let i=0;i<4;i++){
-  document.getElementById('g'+(i+1)).textContent=t.names[i];
-  document.getElementById('d'+(i+1)).textContent=t.desc[i];
-  document.getElementById('p'+(i+1)).textContent=t.play;
- }
- document.getElementById('next').textContent=t.next;
- if(document.getElementById('quiz').style.display==='block')showQuestion();
- updateStats();
+ lang=lang==="id"?"en":"id";
+ document.documentElement.lang=lang;
+ document.getElementById("langBtn").textContent=lang==="id"?"🇬🇧 English":"🇮🇩 Indonesia";
+ document.querySelectorAll("[data-i]").forEach(el=>{const key=el.dataset.i;if(translations[lang][key])el.textContent=translations[lang][key]});
+ if(!document.getElementById("quiz").classList.contains("hidden")&&!locked)renderQuestion();
+ if(!document.getElementById("quiz").classList.contains("hidden")&&locked)renderLockedQuestion();
+ if(!document.getElementById("result").classList.contains("hidden"))renderResultText();
 }
+function getStats(){
+ try{return JSON.parse(localStorage.getItem("otakCerdasStatsV2"))||{total:0,best:0,games:0}}catch(e){return{total:0,best:0,games:0}}
+}
+function saveStats(s){localStorage.setItem("otakCerdasStatsV2",JSON.stringify(s))}
+function updateStats(){
+ const s=getStats();
+ document.getElementById("totalScore").textContent=s.total;
+ document.getElementById("bestScore").textContent=s.best;
+ document.getElementById("gamesPlayed").textContent=s.games;
+}
+function shuffle(arr){return [...arr].sort(()=>Math.random()-.5)}
 function startGame(type){
- questions=[...bank[type]].sort(()=>Math.random()-.5);
- current=0;score=0;
- document.getElementById('home').style.display='none';
- document.getElementById('result').style.display='none';
- document.getElementById('quiz').style.display='block';
- document.getElementById('category').textContent=translations[language].names[['general','logic','math','word'].indexOf(type)];
- showQuestion();
- window.scrollTo(0,0);
+ currentGame=type;score=0;correct=0;wrong=0;index=0;secondsUsed=0;adaptiveLevel=0;
+ const all=BANK[type];
+ let pool=all;
+ if(mode==="manual"){
+   pool=all.filter(q=>Math.abs(q.l-selectedLevel)<=1);
+   if(pool.length<3)pool=all;
+ }
+ pool=shuffle(pool);
+ const amount=Math.min(pool.length,Math.max(3,Math.floor(Math.random()*4)+5));
+ questions=pool.slice(0,amount);
+ document.getElementById("categoryName").textContent=names[type][lang];
+ document.getElementById("currentScore").textContent=0;
+ show("quiz");loadQuestion();
 }
-function showQuestion(){
- answered=false;
- const q=questions[current];
- document.getElementById('counter').textContent=(language==='id'?'PERTANYAAN ':'QUESTION ')+(current+1)+' / '+questions.length;
- document.getElementById('bar').style.width=(current/questions.length*100)+'%';
- document.getElementById('question').textContent=language==='id'?q.id:q.en;
- document.getElementById('feedback').textContent='';
- document.getElementById('next').style.display='none';
- const answers=document.getElementById('answers');
- answers.innerHTML='';
- (language==='id'?q.a:q.b).forEach((answer,i)=>{
-  const btn=document.createElement('button');
-  btn.className='answer';
-  btn.textContent=String.fromCharCode(65+i)+'. '+answer;
-  btn.onclick=()=>checkAnswer(i);
-  answers.appendChild(btn);
+function currentLevel(q){
+ if(mode==="manual")return selectedLevel;
+ return q.l;
+}
+function loadQuestion(){
+ if(index>=questions.length){finishGame();return}
+ locked=false;
+ const q=questions[index];
+ document.getElementById("questionCount").textContent=(index+1)+" / "+questions.length;
+ document.getElementById("progressBar").style.width=(index/questions.length*100)+"%";
+ document.getElementById("difficultyLabel").textContent=translations[lang].levels[currentLevel(q)];
+ document.getElementById("feedback").className="hidden";
+ document.getElementById("feedback").innerHTML="";
+ document.getElementById("nextBtn").classList.add("hidden");
+ renderQuestion();
+ timeLeft=15;updateTimer();
+ clearInterval(timerId);
+ timerId=setInterval(()=>{
+   timeLeft--;secondsUsed++;updateTimer();
+   if(timeLeft<=0){clearInterval(timerId);timeExpired()}
+ },1000);
+}
+function updateTimer(){
+ const el=document.getElementById("timer");
+ el.textContent=timeLeft+"s";
+ el.classList.toggle("danger",timeLeft<=5);
+}
+function renderQuestion(){
+ const q=questions[index];
+ document.getElementById("questionText").textContent=lang==="id"?q.q:q.e;
+ const opts=lang==="id"?q.o:q.oe;
+ document.getElementById("options").innerHTML="";
+ opts.forEach((option,i)=>{
+   const b=document.createElement("button");
+   b.className="option";b.textContent=String.fromCharCode(65+i)+". "+option;
+   b.onclick=()=>answer(i);
+   document.getElementById("options").appendChild(b);
  });
 }
-function checkAnswer(choice){
- if(answered)return;
- answered=true;
- const q=questions[current];
- const correct=choice===q.correct;
- if(correct)score+=10;
- [...document.querySelectorAll('.answer')].forEach((b,i)=>{
-  b.disabled=true;
-  if(i===q.correct)b.classList.add('correct');
-  else if(i===choice)b.classList.add('wrong');
+function renderLockedQuestion(){
+ const q=questions[index],opts=lang==="id"?q.o:q.oe;
+ document.getElementById("questionText").textContent=lang==="id"?q.q:q.e;
+ document.querySelectorAll(".option").forEach((b,i)=>{
+   b.textContent=String.fromCharCode(65+i)+". "+opts[i];
+   b.disabled=true;
+   if(i===q.a)b.classList.add("correct");
  });
- document.getElementById('feedback').textContent=correct?'✅ '+(language==='id'?'Jawaban benar! +10 poin':'Correct answer! +10 points'):'❌ '+(language==='id'?'Belum tepat.':'Not quite.')+' '+q.ex;
- document.getElementById('next').style.display='block';
 }
-function nextQuestion(){
- current++;
- if(current<questions.length){showQuestion();return;}
- finishGame();
+function answer(choice){
+ if(locked)return;
+ const q=questions[index];locked=true;clearInterval(timerId);
+ const isRight=choice===q.a;
+ if(isRight){score+=10;correct++;}else{wrong++;}
+ document.getElementById("currentScore").textContent=score;
+ document.querySelectorAll(".option").forEach((b,i)=>{
+   b.disabled=true;
+   if(i===q.a)b.classList.add("correct");
+   else if(i===choice&&!isRight)b.classList.add("wrong");
+ });
+ if(mode==="adaptive"){
+   if(isRight)adaptiveLevel=Math.min(5,adaptiveLevel+1);
+   else adaptiveLevel=Math.max(0,adaptiveLevel-1);
+ }
+ showFeedback(isRight,false);
+ document.getElementById("nextBtn").classList.remove("hidden");
+ document.getElementById("nextBtn").textContent=index===questions.length-1?(lang==="id"?"Lihat Hasil →":"See Results →"):t("next");
 }
+function timeExpired(){
+ if(locked)return;
+ locked=true;wrong++;
+ document.querySelectorAll(".option").forEach((b,i)=>{
+   b.disabled=true;if(i===questions[index].a)b.classList.add("correct");
+ });
+ if(mode==="adaptive")adaptiveLevel=Math.max(0,adaptiveLevel-1);
+ showFeedback(false,true);
+ document.getElementById("nextBtn").classList.remove("hidden");
+ document.getElementById("nextBtn").textContent=index===questions.length-1?(lang==="id"?"Lihat Hasil →":"See Results →"):t("next");
+}
+function showFeedback(isRight,expired){
+ const q=questions[index];
+ const answerText=(lang==="id"?q.o:q.oe)[q.a];
+ const explanation=lang==="id"?q.x:q.xe;
+ const box=document.getElementById("feedback");
+ box.className="feedback "+(isRight?"good":"bad");
+ box.innerHTML="<strong>"+(expired?t("timeUp"):isRight?t("right"):t("incorrect"))+"</strong><br>"+t("answer")+" <b>"+answerText+"</b><br>"+t("explanation")+" "+explanation;
+}
+function nextQuestion(){if(!locked)return;index++;loadQuestion()}
 function finishGame(){
- document.getElementById('quiz').style.display='none';
- document.getElementById('result').style.display='block';
- document.getElementById('bar').style.width='100%';
- document.getElementById('finalScore').textContent=score+' / '+questions.length*10;
- document.getElementById('resultMessage').textContent=translations[language].message;
- localStorage.total=Number(localStorage.total||0)+score;
- localStorage.best=Math.max(score,Number(localStorage.best||0));
- localStorage.played=Number(localStorage.played||0)+1;
- updateStats();
- window.scrollTo(0,0);
+ clearInterval(timerId);
+ const s=getStats();s.total+=score;s.best=Math.max(s.best,score);s.games++;saveStats(s);updateStats();
+ document.getElementById("progressBar").style.width="100%";
+ renderResultText();show("result");
 }
-function goHome(){
- document.getElementById('quiz').style.display='none';
- document.getElementById('result').style.display='none';
- document.getElementById('home').style.display='block';
- updateStats();
- window.scrollTo(0,0);
+function renderResultText(){
+ document.getElementById("finalScore").textContent=score;
+ document.getElementById("correctCount").textContent=correct;
+ document.getElementById("wrongCount").textContent=wrong;
+ document.getElementById("accuracy").textContent=Math.round(correct/questions.length*100)+"%";
+ const accuracy=correct/questions.length;
+ document.getElementById("resultMessage").textContent=accuracy>=.8?t("great"):accuracy>=.5?t("good"):t("practice");
+ document.getElementById("resultDetail").textContent=t("resultDetail").replace("{c}",correct).replace("{n}",questions.length).replace("{t}",secondsUsed);
 }
+function goHome(){clearInterval(timerId);updateStats();show("home")}
+document.getElementById("year").textContent=new Date().getFullYear();
 updateStats();
 </script>
 </body>
