@@ -94,13 +94,17 @@ header {
   background: rgba(30, 45, 72, .9);
   border: 1px solid var(--border);
   font-weight: 750;
-  transition: transform .2s, box-shadow .2s, background .2s;
+  transition: transform .18s cubic-bezier(.22, 1, .36, 1), box-shadow .2s, background .2s;
 }
 
 .btn:hover {
   transform: translateY(-2px);
   background: #263a60;
   box-shadow: 0 8px 22px rgba(37, 99, 235, .15);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0) scale(.97);
 }
 
 .btn.primary {
@@ -132,6 +136,7 @@ header {
   border: 1px solid rgba(147, 176, 255, .2);
   box-shadow: var(--shadow);
   margin-bottom: 25px;
+  animation: appear .35s ease both;
 }
 
 .hero::after {
@@ -143,6 +148,12 @@ header {
   font-size: clamp(65px, 12vw, 120px);
   opacity: .13;
   pointer-events: none;
+  transition: transform .4s ease, opacity .4s ease;
+}
+
+.hero:hover::after {
+  transform: translateY(-54%) scale(1.05);
+  opacity: .18;
 }
 
 .hero h1 {
@@ -186,7 +197,7 @@ header {
 
 .stat {
   padding: 20px;
-  transition: transform .2s, border-color .2s;
+  transition: transform .2s cubic-bezier(.22, 1, .36, 1), border-color .2s;
 }
 
 .stat:hover {
@@ -235,7 +246,7 @@ header {
   cursor: pointer;
   padding: 22px 18px;
   min-height: 160px;
-  transition: transform .22s, border-color .22s, box-shadow .22s;
+  transition: transform .22s cubic-bezier(.22, 1, .36, 1), border-color .22s, box-shadow .22s;
 }
 
 .category::before {
@@ -247,7 +258,7 @@ header {
   bottom: -48px;
   border-radius: 50%;
   background: rgba(96, 165, 250, .09);
-  transition: transform .25s;
+  transition: transform .25s ease;
 }
 
 .category:hover {
@@ -260,11 +271,20 @@ header {
   transform: scale(1.5);
 }
 
+.category:active {
+  transform: translateY(-2px) scale(.98);
+}
+
 .category .emoji {
   position: relative;
   font-size: 34px;
   display: inline-block;
   margin-bottom: 8px;
+  transition: transform .25s cubic-bezier(.22, 1, .36, 1);
+}
+
+.category:hover .emoji {
+  transform: scale(1.12) rotate(-4deg);
 }
 
 .category h3 {
@@ -304,6 +324,7 @@ select {
   padding: 12px 14px;
   outline: none;
   max-width: 100%;
+  transition: border-color .2s, box-shadow .2s;
 }
 
 select:focus,
@@ -320,7 +341,7 @@ input:focus {
 .game {
   max-width: 790px;
   margin: 28px auto;
-  animation: appear .3s ease both;
+  animation: appear .32s cubic-bezier(.22, 1, .36, 1) both;
 }
 
 .game > .panel {
@@ -351,7 +372,7 @@ input:focus {
   background: linear-gradient(90deg, var(--blue), var(--purple));
   width: 0;
   border-radius: inherit;
-  transition: width .3s ease;
+  transition: width .35s cubic-bezier(.22, 1, .36, 1);
   box-shadow: 0 0 15px rgba(96, 165, 250, .35);
 }
 
@@ -359,6 +380,12 @@ input:focus {
   color: var(--gold);
   font-size: 14px;
   font-weight: 850;
+  transition: color .2s;
+}
+
+.timer.urgent {
+  color: var(--red);
+  animation: pulseTimer .65s ease infinite;
 }
 
 #levelText {
@@ -374,6 +401,7 @@ input:focus {
   font-weight: 800;
   letter-spacing: -.5px;
   margin: 20px 0 24px;
+  animation: appear .28s ease both;
 }
 
 .options {
@@ -393,7 +421,7 @@ input:focus {
   font-weight: 700;
   min-height: 62px;
   line-height: 1.45;
-  transition: transform .18s, border-color .18s, background .18s;
+  transition: transform .18s cubic-bezier(.22, 1, .36, 1), border-color .18s, background .18s;
 }
 
 .option:hover:not(:disabled) {
@@ -402,21 +430,27 @@ input:focus {
   background: #24395e;
 }
 
+.option:active:not(:disabled) {
+  transform: scale(.98);
+}
+
 .option:disabled {
   cursor: default;
   opacity: 1;
 }
 
 .option.correct {
-  background: rgba(6, 78, 59, .8);
+  background: rgba(6, 78, 59, .85);
   border-color: var(--green);
   color: #d1fae5;
+  animation: popAnswer .3s cubic-bezier(.22, 1, .36, 1) both;
 }
 
 .option.wrong {
-  background: rgba(87, 31, 53, .85);
+  background: rgba(87, 31, 53, .88);
   border-color: var(--red);
   color: #ffe4e6;
+  animation: shakeAnswer .32s ease both;
 }
 
 /* FEEDBACK */
@@ -462,6 +496,7 @@ input:focus {
   border: 1px solid #354765;
   margin-top: 9px;
   outline: none;
+  transition: border-color .2s, box-shadow .2s;
 }
 
 .profile-card h2 {
@@ -482,7 +517,7 @@ input:focus {
   background: linear-gradient(90deg, #3b82f6, #a78bfa);
   width: 0;
   border-radius: inherit;
-  transition: width .5s ease;
+  transition: width .5s cubic-bezier(.22, 1, .36, 1);
 }
 
 .xp-note {
@@ -500,6 +535,11 @@ input:focus {
   gap: 12px;
   padding: 14px 5px;
   border-bottom: 1px solid var(--border);
+  transition: background .18s;
+}
+
+.rank-row:hover {
+  background: rgba(96, 165, 250, .04);
 }
 
 .rank-row:last-child {
@@ -540,6 +580,7 @@ input:focus {
   margin: 5px;
   font-size: 12px;
   font-weight: 700;
+  animation: popAnswer .3s ease both;
 }
 
 /* REVIEW */
@@ -554,6 +595,7 @@ input:focus {
   border-radius: 14px;
   background: rgba(13, 24, 43, .85);
   line-height: 1.6;
+  animation: appear .25s ease both;
 }
 
 .review-item p {
@@ -580,6 +622,11 @@ input:focus {
   padding: 16px 10px;
 }
 
+.xp-pop {
+  display: inline-block;
+  animation: popAnswer .4s cubic-bezier(.22, 1, .36, 1) both;
+}
+
 /* FOOTER */
 footer {
   text-align: center;
@@ -589,15 +636,48 @@ footer {
   letter-spacing: .3px;
 }
 
-/* ANIMATION */
+/* ANIMATIONS */
 @keyframes appear {
   from {
     opacity: 0;
-    transform: translateY(9px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes popAnswer {
+  0% {
+    transform: scale(.96);
+  }
+  60% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes shakeAnswer {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+@keyframes pulseTimer {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.07);
   }
 }
 
@@ -1361,7 +1441,16 @@ function begin(category,questions){
 
 /* TAMPILAN PERTANYAAN */
 function show(id){
- ['home','game','result','review'].forEach(x=>$(x).classList.toggle('hidden',x!==id));
+ ['home','game','result','review'].forEach(x=>{
+  const el=$(x);
+  const hide=x!==id;
+  el.classList.toggle('hidden',hide);
+  if(!hide && el.classList.contains('game')){
+   el.style.animation='none';
+   void el.offsetWidth;
+   el.style.animation='';
+  }
+ });
 }
 function renderQuestion(){
  locked=false;
@@ -1377,6 +1466,9 @@ function renderQuestion(){
  $('progressBar').style.width=(current/pool.length*100)+'%';
  $('levelText').textContent='LEVEL '+(item.l+1)+' — '+translations[lang].levels[item.l];
  $('questionText').textContent=lang==='id'?item.q:item.e;
+ $('questionText').style.animation='none';
+ void $('questionText').offsetWidth;
+ $('questionText').style.animation='';
  $('feedback').classList.add('hidden');
  $('nextBtn').classList.add('hidden');
 
@@ -1402,7 +1494,9 @@ function renderQuestion(){
  },1000);
 }
 function updateTimer(){
- $('timer').textContent='⏱ '+timeLeft+'s';
+ const el=$('timer');
+ el.textContent='⏱ '+timeLeft+'s';
+ el.classList.toggle('urgent',timeLeft<=5 && !locked);
 }
 
 /* MEMERIKSA JAWABAN */
@@ -1410,6 +1504,7 @@ function answer(index,button){
  if(locked)return;
  locked=true;
  clearInterval(timer);
+ $('timer').classList.remove('urgent');
 
  const item=pool[current];
  const isCorrect=index===item.a;
@@ -1479,6 +1574,7 @@ function nextQuestion(){
 /* HASIL PERMAINAN + XP STAGE 5 */
 function finishGame(){
  clearInterval(timer);
+ $('timer').classList.remove('urgent');
  const oldRank=getRank();
 
  stats.total+=score;
@@ -1518,7 +1614,12 @@ function finishGame(){
   ?translations[lang].excellent
   :translations[lang].practice;
 
- $('earnedXP').textContent='+'+earnedXPThisGame+' XP';
+ const earnedEl=$('earnedXP');
+ earnedEl.textContent='+'+earnedXPThisGame+' XP';
+ earnedEl.classList.remove('xp-pop');
+ void earnedEl.offsetWidth;
+ earnedEl.classList.add('xp-pop');
+
  const newRank=getRank();
  $('newRankMessage').textContent=newRank.xp>oldRank.xp
   ?(lang==='id'?'🎉 Selamat! Gelar barumu: ':'🎉 Congratulations! New title: ')+newRank[lang]
@@ -1575,6 +1676,7 @@ function clearReview(){
 }
 function goHome(){
  clearInterval(timer);
+ $('timer').classList.remove('urgent');
  show('home');
  updateHome();
 }
