@@ -916,13 +916,19 @@ footer {
    </select>
    <label id="levelLabel">Level:</label>
    <select id="level"></select>
+   <label id="countLabel">Jumlah Soal:</label>
+   <select id="questionCountSelect">
+    <option value="25" selected>25 Soal</option>
+    <option value="35">35 Soal</option>
+    <option value="50">50 Soal</option>
+   </select>
   </div>
-  <p class="muted" id="modeInfo">Mode adaptif menyesuaikan tingkat kesulitan berdasarkan jawabanmu.</p>
+  <p class="muted" id="modeInfo">Mode adaptif menyesuaikan tingkat kesulitan berdasarkan jawabanmu · Mesin soal mendukung jutaan kombinasi acak.</p>
  </section>
 
  <section class="panel" style="margin-top:18px">
   <h2 class="section-title" id="dailyTitle">🌟 Tantangan Harian</h2>
-  <p id="dailyDesc" class="muted">Selesaikan tantangan hari ini untuk menjaga konsistensi bermain.</p>
+  <p id="dailyDesc" class="muted">Selesaikan 25 soal tantangan hari ini untuk menjaga konsistensi bermain.</p>
   <div class="actions">
    <button class="btn primary" onclick="handleDailyClick()" id="dailyBtn">Mulai Tantangan Harian</button>
    <span class="muted" id="dailyStatus"></span>
@@ -991,7 +997,7 @@ footer {
  <div class="panel">
   <div class="game-top">
    <span id="gameCategory">Kategori</span>
-   <span id="questionCount">1/8</span>
+   <span id="questionCount">1/25</span>
    <span class="timer" id="timer">⏱ 15s</span>
   </div>
   <div class="progress"><div id="progressBar"></div></div>
@@ -1048,6 +1054,8 @@ footer {
 const $=id=>document.getElementById(id);
 const STORE='otakCerdasStatsV2';
 const MONETAG_DIRECT_LINK='https://uplcm.com/4/12443458';
+const DEFAULT_SESSION_COUNT=25;
+const DAILY_SESSION_COUNT=25;
 
 function createDefaultStats(){
  return {
@@ -1132,19 +1140,26 @@ function updateSponsorUI(){
  $('resultSponsorBtn').textContent=lang==='id'?'Bonus Sponsor':'Sponsor Bonus';
  $('sponsorClicks').textContent=(lang==='id'?'Klik sponsor: ':'Sponsor clicks: ')+(Number(stats.sponsorClicks)||0);
 }
-function shuffle(array){
+function shuffle(array,rng=Math.random){
  const a=[...array];
  for(let i=a.length-1;i>0;i--){
-  const j=Math.floor(Math.random()*(i+1));
+  const j=Math.floor(rng()*(i+1));
   [a[i],a[j]]=[a[j],a[i]];
  }
  return a;
+}
+function seededRandom(seed){
+ let x=seed>>>0;
+ return function(){
+  x=(x*1664525+1013904223)>>>0;
+  return x/4294967296;
+ };
 }
 function makeQuestion(level,q,en,o,oe,a,x,xe){
  return {l:level,q,e:en,o,oe,a,x,xe};
 }
 
-/* BANK SOAL PENGETAHUAN UMUM: 50 SOAL */
+/* BANK SOAL PENGETAHUAN UMUM: 60 SOAL DASAR + GENERATOR VARIASI */
 const generalData=[
 ['Planet terbesar di tata surya?','Largest planet in our solar system?',['Jupiter','Saturnus','Bumi','Mars'],['Jupiter','Saturn','Earth','Mars'],0,'Jupiter adalah planet terbesar.','Jupiter is the largest planet.'],
 ['Samudra terluas di dunia?','Largest ocean in the world?',['Pasifik','Atlantik','Hindia','Arktik'],['Pacific','Atlantic','Indian','Arctic'],0,'Samudra Pasifik adalah yang terluas.','The Pacific is the largest ocean.'],
@@ -1197,45 +1212,23 @@ const generalData=[
 ['Negara tempat kota Istanbul berada?','Country containing Istanbul?',['Turki','Iran','Mesir','Portugal'],['Türkiye','Iran','Egypt','Portugal'],0,'Istanbul berada di Turki.','Istanbul is in Türkiye.'],
 ['Bagian mata yang mengatur cahaya masuk?','Eye part that regulates incoming light?',['Iris','Retina','Kornea','Lensa'],['Iris','Retina','Cornea','Lens'],0,'Iris mengatur ukuran pupil.','The iris controls pupil size.'],
 ['Alat untuk mengukur tekanan udara?','Instrument used to measure air pressure?',['Barometer','Termometer','Kompas','Anemometer'],['Barometer','Thermometer','Compass','Anemometer'],0,'Barometer mengukur tekanan udara.','A barometer measures air pressure.'],
-['Hewan terbesar yang hidup saat ini?','Largest living animal today?',['Paus biru','Gajah Afrika','Jerapah','Hiu putih'],['Blue whale','African elephant','Giraffe','Great white shark'],0,'Paus biru adalah hewan terbesar yang diketahui hidup saat ini.','The blue whale is the largest known living animal.']
+['Hewan terbesar yang hidup saat ini?','Largest living animal today?',['Paus biru','Gajah Afrika','Jerapah','Hiu putih'],['Blue whale','African elephant','Giraffe','Great white shark'],0,'Paus biru adalah hewan terbesar yang diketahui hidup saat ini.','The blue whale is the largest known living animal.'],
+['Planet terdekat dengan Matahari?','Closest planet to the Sun?',['Merkurius','Venus','Bumi','Mars'],['Mercury','Venus','Earth','Mars'],0,'Merkurius mengorbit paling dekat dengan Matahari.','Mercury orbits closest to the Sun.'],
+['Ibu kota Italia?','Capital of Italy?',['Roma','Milan','Venice','Naples'],['Rome','Milan','Venice','Naples'],0,'Roma adalah ibu kota Italia.','Rome is the capital of Italy.'],
+['Satuan arus listrik dalam SI?','SI unit of electric current?',['Ampere','Ohm','Watt','Joule'],['Ampere','Ohm','Watt','Joule'],0,'Arus listrik diukur dalam ampere.','Electric current is measured in amperes.'],
+['Lapisan terluar Bumi?','Outermost layer of Earth?',['Kerak Bumi','Mantel','Inti luar','Inti dalam'],['Crust','Mantle','Outer core','Inner core'],0,'Kerak Bumi adalah lapisan terluar yang kita pijak.','The crust is Earth’s outermost layer.'],
+['Hewan yang menyusui anaknya disebut?','Animals that feed milk to their young are?',['Mamalia','Reptil','Amfibi','Aves'],['Mammals','Reptiles','Amphibians','Birds'],0,'Mamalia memiliki kelenjar susu.','Mammals have mammary glands.'],
+['Negara dengan wilayah terluas di dunia?','Largest country in the world by area?',['Rusia','Kanada','Tiongkok','Amerika Serikat'],['Russia','Canada','China','United States'],0,'Rusia memiliki wilayah daratan terluas.','Russia has the largest land area.'],
+['Proses perubahan zat padat menjadi gas langsung?','Direct change from solid to gas?',['Sublimasi','Kondensasi','Pembekuan','Pencairan'],['Sublimation','Condensation','Freezing','Melting'],0,'Sublimasi mengubah padat langsung menjadi gas.','Sublimation turns a solid directly into a gas.'],
+['Alat untuk mengamati benda jauh di langit?','Instrument to observe distant objects in space?',['Teleskop','Mikroskop','Stetoskop','Altimeter'],['Telescope','Microscope','Stethoscope','Altimeter'],0,'Teleskop mengumpulkan cahaya dari objek jauh.','Telescopes gather light from distant objects.']
 ];
 
 const BANK={general:[],logic:[],math:[],word:[]};
-
 generalData.forEach((v,i)=>{
  BANK.general.push(makeQuestion(i%6,v[0],v[1],v[2],v[3],v[4],v[5],v[6]));
 });
 
-/* BANK SOAL LOGIKA: 50 SOAL */
-for(let i=0;i<50;i++){
- const level=i%6;
- const start=2+(i*3)%20;
- const step=2+(i%5);
- const answer=start+step*4;
- const question=`Lanjutkan pola angka: ${start}, ${start+step}, ${start+step*2}, ${start+step*3}, ...`;
- const en=`Continue the number pattern: ${start}, ${start+step}, ${start+step*2}, ${start+step*3}, ...`;
- const options=[answer,answer+step,answer-step,answer+2*step];
- const order=shuffle(options);
- BANK.logic.push(makeQuestion(level,question,en,order.map(String),order.map(String),order.indexOf(answer),'Pola bertambah secara tetap sebanyak '+step+'.','The pattern increases by '+step+' each time.'));
-}
-
-/* BANK SOAL MATEMATIKA: 50 SOAL */
-for(let i=0;i<50;i++){
- const level=i%6;
- const a=5+(i*7)%31;
- const b=2+(i*3)%17;
- let question,answer,operation;
- switch(i%4){
-  case 0:question=`Berapakah ${a} + ${b}?`;answer=a+b;operation=`What is ${a} + ${b}?`;break;
-  case 1:question=`Berapakah ${a+b} − ${b}?`;answer=a;operation=`What is ${a+b} − ${b}?`;break;
-  case 2:question=`Berapakah ${a} × ${b%9+2}?`;answer=a*(b%9+2);operation=`What is ${a} × ${b%9+2}?`;break;
-  default:let divisor=b%8+2;let dividend=a*divisor;question=`Berapakah ${dividend} ÷ ${divisor}?`;answer=a;operation=`What is ${dividend} ÷ ${divisor}?`;
- }
- const options=shuffle([answer,answer+2,Math.max(0,answer-3),answer+5]);
- BANK.math.push(makeQuestion(level,question,operation,options.map(String),options.map(String),options.indexOf(answer),'Periksa kembali operasi hitung dan hasilnya.','Check the arithmetic operation and its result.'));
-}
-
-/* BANK SOAL BAHASA: 50 SOAL (ANTONIM, SINONIM, ARTI KATA & KOSAKATA LANJUTAN) */
+/* KOSAKATA BAHASA (ANTONIM, SINONIM, ARTI KATA & KOSAKATA LANJUTAN) */
 const wordEntries=[
  {id:'besar',en:'big',oppId:'kecil',oppEn:'small',synId:'raksasa',synEn:'huge',distractors:[{id:'sedang',en:'medium'},{id:'pendek',en:'short'},{id:'sempit',en:'narrow'}]},
  {id:'cepat',en:'fast',oppId:'lambat',oppEn:'slow',synId:'kilat',synEn:'quick',distractors:[{id:'tenang',en:'calm'},{id:'ringan',en:'light'},{id:'stabil',en:'steady'}]},
@@ -1269,12 +1262,128 @@ const wordEntries=[
  {id:'akurat',en:'accurate',oppId:'keliru',oppEn:'inaccurate',synId:'tepat',synEn:'exact',distractors:[{id:'perkiraan',en:'approximate'},{id:'kasar',en:'rough'},{id:'kabur',en:'blurry'}]}
 ];
 
-function buildWordQuestion(index){
- const level=index>=30?Math.min(5,3+(index%3)):(index%6);
- const entry=wordEntries[index%wordEntries.length];
- const type=index%3;
+/* MESIN PEMBANGKIT JUTAAN KOMBINASI SOAL ACAK */
+function generateMathQuestion(level,rng){
+ const scale=1+level*2;
+ const a=Math.floor(rng()*(25*scale))+4;
+ const b=Math.floor(rng()*(15*scale))+2;
+ const opType=Math.floor(rng()*5);
+ let qId,qEn,answer,exId,exEn;
 
- let qId,qEn,correctId,correctEn,exId,exEn,forbiddenIds;
+ if(opType===0){
+  answer=a+b;
+  qId=`Berapakah hasil dari ${a} + ${b}?`;
+  qEn=`What is ${a} + ${b}?`;
+  exId=`${a} + ${b} = ${answer}.`;
+  exEn=`${a} + ${b} = ${answer}.`;
+ }else if(opType===1){
+  const big=a+b;
+  answer=a;
+  qId=`Berapakah hasil dari ${big} − ${b}?`;
+  qEn=`What is ${big} − ${b}?`;
+  exId=`${big} − ${b} = ${answer}.`;
+  exEn=`${big} − ${b} = ${answer}.`;
+ }else if(opType===2){
+  const mult=Math.floor(rng()*(6+level))+2;
+  const xVal=Math.floor(rng()*(12+level*4))+2;
+  answer=xVal*mult;
+  qId=`Berapakah hasil dari ${xVal} × ${mult}?`;
+  qEn=`What is ${xVal} × ${mult}?`;
+  exId=`${xVal} × ${mult} = ${answer}.`;
+  exEn=`${xVal} × ${mult} = ${answer}.`;
+ }else if(opType===3){
+  const div=Math.floor(rng()*(6+level))+2;
+  const quot=Math.floor(rng()*(12+level*4))+2;
+  const prod=div*quot;
+  answer=quot;
+  qId=`Berapakah hasil dari ${prod} ÷ ${div}?`;
+  qEn=`What is ${prod} ÷ ${div}?`;
+  exId=`${prod} ÷ ${div} = ${answer}.`;
+  exEn=`${prod} ÷ ${div} = ${answer}.`;
+ }else{
+  const m1=Math.floor(rng()*(8+level))+2;
+  const m2=Math.floor(rng()*(6+level))+2;
+  const addend=Math.floor(rng()*(20*scale))+1;
+  answer=m1*m2+addend;
+  qId=`Hitunglah: (${m1} × ${m2}) + ${addend}`;
+  qEn=`Calculate: (${m1} × ${m2}) + ${addend}`;
+  exId=`(${m1} × ${m2}) + ${addend} = ${m1*m2} + ${addend} = ${answer}.`;
+  exEn=`(${m1} × ${m2}) + ${addend} = ${m1*m2} + ${addend} = ${answer}.`;
+ }
+
+ const offsets=shuffle([1,2,3,4,5,6,8,10,-1,-2,-3,-4,-5],rng);
+ const choicesSet=new Set([answer]);
+ for(const off of offsets){
+  const cand=answer+off;
+  if(cand>=0&&!choicesSet.has(cand)){
+   choicesSet.add(cand);
+   if(choicesSet.size===4)break;
+  }
+ }
+ let fallback=answer+12;
+ while(choicesSet.size<4){
+  if(!choicesSet.has(fallback))choicesSet.add(fallback);
+  fallback+=3;
+ }
+
+ const ordered=shuffle([...choicesSet],rng).map(String);
+ return makeQuestion(level,qId,qEn,ordered,ordered,ordered.indexOf(String(answer)),exId,exEn);
+}
+
+function generateLogicQuestion(level,rng){
+ const patternType=Math.floor(rng()*3);
+ const start=Math.floor(rng()*(25+level*6))+2;
+
+ if(patternType===0){
+  const step=Math.floor(rng()*(7+level))+2;
+  const terms=[0,1,2,3].map(k=>start+k*step);
+  const answer=start+4*step;
+  const qId=`Lanjutkan pola deret aritmatika: ${terms.join(', ')}, ...`;
+  const qEn=`Continue the arithmetic sequence: ${terms.join(', ')}, ...`;
+  const exId=`Setiap langkah bertambah +${step}. Suku berikutnya adalah ${answer}.`;
+  const exEn=`Each step adds +${step}. The next term is ${answer}.`;
+  const optsSet=new Set([answer,answer+step,Math.max(1,answer-step),answer+step*2]);
+  const ordered=shuffle([...optsSet].slice(0,4),rng).map(String);
+  return makeQuestion(level,qId,qEn,ordered,ordered,ordered.indexOf(String(answer)),exId,exEn);
+ }else if(patternType===1){
+  const ratio=rng()<0.65?2:3;
+  const base=Math.floor(rng()*(5+level))+1;
+  const terms=[0,1,2,3].map(k=>base*Math.pow(ratio,k));
+  const answer=base*Math.pow(ratio,4);
+  const qId=`Lanjutkan pola perkalian beruntun: ${terms.join(', ')}, ...`;
+  const qEn=`Continue the geometric pattern: ${terms.join(', ')}, ...`;
+  const exId=`Setiap angka dikalikan ${ratio}. Angka berikutnya adalah ${answer}.`;
+  const exEn=`Each number is multiplied by ${ratio}. The next number is ${answer}.`;
+  const optsSet=new Set([answer,answer+base*ratio,Math.max(1,Math.floor(answer/ratio)),answer*ratio]);
+  const ordered=shuffle([...optsSet].slice(0,4),rng).map(String);
+  return makeQuestion(level,qId,qEn,ordered,ordered,ordered.indexOf(String(answer)),exId,exEn);
+ }else{
+  const d1=Math.floor(rng()*(4+level))+1;
+  const d2=d1+Math.floor(rng()*3)+1;
+  let cur=start;
+  const seq=[cur];
+  for(let i=0;i<3;i++){
+   cur+=i%2===0?d1:d2;
+   seq.push(cur);
+  }
+  const answer=cur+d1;
+  const qId=`Tebak angka berikutnya pada pola selang-seling (+${d1}, +${d2}): ${seq.join(', ')}, ...`;
+  const qEn=`Find the next number in the alternating pattern (+${d1}, +${d2}): ${seq.join(', ')}, ...`;
+  const exId=`Selisih bergantian +${d1} lalu +${d2}; setelah +${d2} berikutnya ditambah +${d1} menjadi ${answer}.`;
+  const exEn=`Differences alternate +${d1} then +${d2}; next adds +${d1} to get ${answer}.`;
+  const optsSet=new Set([answer,answer+d2,Math.max(1,answer-d1),cur+d2]);
+  const ordered=shuffle([...optsSet].slice(0,4),rng).map(String);
+  return makeQuestion(level,qId,qEn,ordered,ordered,ordered.indexOf(String(answer)),exId,exEn);
+ }
+}
+
+function generateWordQuestion(level,rng){
+ const poolByLevel=level>=3
+  ?wordEntries.slice(15)
+  :wordEntries;
+ const entry=poolByLevel[Math.floor(rng()*poolByLevel.length)];
+ const type=Math.floor(rng()*3);
+ let qId,qEn,correctId,correctEn,exId,exEn,forbidden;
 
  if(type===0){
   qId=`Apa lawan kata dari "${entry.id}"?`;
@@ -1283,7 +1392,7 @@ function buildWordQuestion(index){
   correctEn=entry.oppEn;
   exId=`Lawan kata dari "${entry.id}" adalah "${correctId}".`;
   exEn=`The opposite of "${entry.en}" is "${correctEn}".`;
-  forbiddenIds=new Set([entry.id,entry.synId,correctId]);
+  forbidden=new Set([entry.id,entry.synId,correctId]);
  }else if(type===1){
   qId=`Apa persamaan kata (sinonim) dari "${entry.id}"?`;
   qEn=`What is a synonym of "${entry.en}"?`;
@@ -1291,17 +1400,17 @@ function buildWordQuestion(index){
   correctEn=entry.synEn;
   exId=`Persamaan kata dari "${entry.id}" adalah "${correctId}".`;
   exEn=`A synonym of "${entry.en}" is "${correctEn}".`;
-  forbiddenIds=new Set([entry.id,entry.oppId,correctId]);
+  forbidden=new Set([entry.id,entry.oppId,correctId]);
  }else{
-  const askEnglishMeaning=index%2===0;
-  if(askEnglishMeaning){
+  const toEn=rng()<0.5;
+  if(toEn){
    qId=`Apa padanan makna Inggris untuk kata "${entry.id}"?`;
    qEn=`What is the English meaning of "${entry.id}"?`;
    correctId=entry.en;
    correctEn=entry.en;
    exId=`Padanan makna "${entry.id}" adalah "${entry.en}".`;
    exEn=`"${entry.id}" means "${entry.en}".`;
-   forbiddenIds=new Set([entry.id,entry.oppId,entry.synId,entry.oppEn,entry.synEn,correctEn]);
+   forbidden=new Set([entry.id,entry.oppId,entry.synId,entry.oppEn,entry.synEn,correctEn]);
   }else{
    qId=`Apa padanan makna Indonesia untuk kata "${entry.en}"?`;
    qEn=`What is the Indonesian meaning of "${entry.en}"?`;
@@ -1309,7 +1418,7 @@ function buildWordQuestion(index){
    correctEn=entry.id;
    exId=`Padanan makna "${entry.en}" adalah "${entry.id}".`;
    exEn=`"${entry.en}" means "${entry.id}".`;
-   forbiddenIds=new Set([entry.id,entry.en,entry.oppId,entry.synId,entry.oppEn,entry.synEn,correctId]);
+   forbidden=new Set([entry.id,entry.en,entry.oppId,entry.synId,entry.oppEn,entry.synEn,correctId]);
   }
  }
 
@@ -1322,21 +1431,19 @@ function buildWordQuestion(index){
   }
  });
 
- const candidates=shuffle([...entry.distractors,...extraPool]);
+ const candidates=shuffle([...entry.distractors,...extraPool],rng);
  const picked=[];
- const usedLabels=new Set(forbiddenIds);
+ const used=new Set(forbidden);
 
  for(const cand of candidates){
-  const labelId=type===2&&index%2===0?cand.en:cand.id;
-  const labelEn=type===2&&index%2===1?cand.id:cand.en;
-  if(
-   labelId && labelEn &&
-   !usedLabels.has(labelId) && !usedLabels.has(labelEn) &&
-   !picked.some(p=>p.id===labelId||p.en===labelEn)
-  ){
-   usedLabels.add(labelId);
-   usedLabels.add(labelEn);
-   picked.push({id:labelId,en:labelEn});
+  const labelId=type===2&&!forbidden.has(cand.en)&&cand.en?cand.en:cand.id;
+  const labelEn=type===2&&!forbidden.has(cand.id)&&cand.id?cand.id:cand.en;
+  const valId=type===2&&qId.includes('Inggris')?cand.en:(type===2?cand.id:cand.id);
+  const valEn=type===2&&qId.includes('Inggris')?cand.en:(type===2?cand.id:cand.en);
+  if(valId&&valEn&&!used.has(valId)&&!used.has(valEn)&&!picked.some(p=>p.id===valId||p.en===valEn)){
+   used.add(valId);
+   used.add(valEn);
+   picked.push({id:valId,en:valEn});
    if(picked.length===3)break;
   }
  }
@@ -1344,17 +1451,69 @@ function buildWordQuestion(index){
  const allChoices=shuffle([
   {id:correctId,en:correctEn,isCorrect:true},
   ...picked.map(p=>({id:p.id,en:p.en,isCorrect:false}))
- ]);
+ ],rng);
 
  const optionsId=allChoices.map(c=>c.id);
  const optionsEn=allChoices.map(c=>c.en);
  const answerIndex=allChoices.findIndex(c=>c.isCorrect);
-
  return makeQuestion(level,qId,qEn,optionsId,optionsEn,answerIndex,exId,exEn);
 }
 
-for(let i=0;i<50;i++){
- BANK.word.push(buildWordQuestion(i));
+function generateGeneralQuestion(level,rng){
+ const filtered=generalData.filter((_,idx)=>level>=3?idx%6>=2:true);
+ const baseList=filtered.length?filtered:generalData;
+ const raw=baseList[Math.floor(rng()*baseList.length)];
+ const idOpts=raw[2];
+ const enOpts=raw[3];
+ const pairs=idOpts.map((idVal,idx)=>({
+  id:idVal,
+  en:enOpts[idx],
+  isCorrect:idx===raw[4]
+ }));
+ const shuffled=shuffle(pairs,rng);
+ return makeQuestion(
+  level,
+  raw[0],
+  raw[1],
+  shuffled.map(p=>p.id),
+  shuffled.map(p=>p.en),
+  shuffled.findIndex(p=>p.isCorrect),
+  raw[5],
+  raw[6]
+ );
+}
+
+function buildRandomPool(category,count,levelFilter,rng){
+ const result=[];
+ const seenQuestions=new Set();
+ const maxAttempts=count*12;
+ let attempts=0;
+
+ while(result.length<count&&attempts<maxAttempts){
+  attempts++;
+  const lvl=levelFilter!==null?levelFilter:Math.floor(rng()*6);
+  const cat=category==='daily'
+   ?['general','logic','math','word'][Math.floor(rng()*4)]
+   :category;
+
+  let item;
+  if(cat==='math')item=generateMathQuestion(lvl,rng);
+  else if(cat==='logic')item=generateLogicQuestion(lvl,rng);
+  else if(cat==='word')item=generateWordQuestion(lvl,rng);
+  else item=generateGeneralQuestion(lvl,rng);
+
+  const signature=cat+'|'+item.q+'|'+item.o.join(',');
+  if(!seenQuestions.has(signature)){
+   seenQuestions.add(signature);
+   result.push(item);
+  }
+ }
+
+ while(result.length<count){
+  const lvl=levelFilter!==null?levelFilter:Math.floor(rng()*6);
+  result.push(generateMathQuestion(lvl,rng));
+ }
+ return result;
 }
 
 /* PENGATURAN BAHASA */
@@ -1369,9 +1528,9 @@ const translations={
   catLogic:'Logika',catLogicSub:'Asah cara berpikir',
   catMath:'Matematika',catMathSub:'Tantang kemampuan hitung',
   catWord:'Bahasa',catWordSub:'Uji kosakata',
-  modeTitle:'Pengaturan Permainan',modeLabel:'Mode:',levelLabel:'Level:',
-  modeInfo:'Mode adaptif menyesuaikan tingkat kesulitan berdasarkan jawabanmu.',
-  dailyTitle:'🌟 Tantangan Harian',dailyDesc:'Selesaikan tantangan hari ini untuk menjaga konsistensi bermain.',
+  modeTitle:'Pengaturan Permainan',modeLabel:'Mode:',levelLabel:'Level:',countLabel:'Jumlah Soal:',
+  modeInfo:'Mode adaptif menyesuaikan tingkat kesulitan berdasarkan jawabanmu · Mesin soal mendukung jutaan kombinasi acak.',
+  dailyTitle:'🌟 Tantangan Harian',dailyDesc:'Selesaikan 25 soal tantangan hari ini untuk menjaga konsistensi bermain.',
   dailyBtn:'Mulai Tantangan Harian',achTitle:'🏆 Pencapaian',
   reviewTitle:'📚 Review Jawaban Salah',reviewDesc:'Pelajari kembali soal yang pernah kamu jawab salah.',
   reviewBtn:'Lihat Review',quitBtn:'Keluar',resultTitle:'Permainan Selesai!',
@@ -1402,9 +1561,9 @@ const translations={
   catLogic:'Logic',catLogicSub:'Sharpen your thinking',
   catMath:'Math',catMathSub:'Challenge your calculation skills',
   catWord:'Words',catWordSub:'Test your vocabulary',
-  modeTitle:'Game Settings',modeLabel:'Mode:',levelLabel:'Level:',
-  modeInfo:'Adaptive mode adjusts difficulty based on your answers.',
-  dailyTitle:'🌟 Daily Challenge',dailyDesc:'Complete today’s challenge and keep your streak alive.',
+  modeTitle:'Game Settings',modeLabel:'Mode:',levelLabel:'Level:',countLabel:'Questions:',
+  modeInfo:'Adaptive mode adjusts difficulty based on your answers · Question engine supports millions of randomized combinations.',
+  dailyTitle:'🌟 Daily Challenge',dailyDesc:'Complete today’s 25-question challenge and keep your streak alive.',
   dailyBtn:'Start Daily Challenge',achTitle:'🏆 Achievements',
   reviewTitle:'📚 Review Wrong Answers',reviewDesc:'Learn from questions you answered incorrectly.',
   reviewBtn:'View Review',quitBtn:'Quit',resultTitle:'Game Complete!',
@@ -1447,7 +1606,7 @@ function toggleLang(){
  ['chooseTitle','chooseTitle'],['catGeneral','catGeneral'],['catGeneralSub','catGeneralSub'],
  ['catLogic','catLogic'],['catLogicSub','catLogicSub'],['catMath','catMath'],['catMathSub','catMathSub'],
  ['catWord','catWord'],['catWordSub','catWordSub'],['modeTitle','modeTitle'],
- ['modeLabel','modeLabel'],['levelLabel','levelLabel'],['modeInfo','modeInfo'],
+ ['modeLabel','modeLabel'],['levelLabel','levelLabel'],['countLabel','countLabel'],['modeInfo','modeInfo'],
  ['dailyTitle','dailyTitle'],['dailyDesc','dailyDesc'],['dailyBtn','dailyBtn'],
  ['achTitle','achTitle'],['reviewTitle','reviewTitle'],['reviewDesc','reviewDesc'],
  ['reviewBtn','reviewBtn'],['quitBtn','quitBtn'],['resultTitle','resultTitle'],
@@ -1479,15 +1638,25 @@ function updateProfileLanguage(){
 }
 function updateSelects(){
  const t=translations[lang];
+ const prevMode=$('mode').value||'adaptive';
+ const prevLevel=$('level').value||'0';
+ const prevCount=$('questionCountSelect').value||String(DEFAULT_SESSION_COUNT);
  $('mode').innerHTML=`<option value="adaptive">${t.modeAdaptive}</option><option value="manual">${t.modeManual}</option>`;
+ $('mode').value=prevMode;
  $('level').innerHTML=t.levels.map((v,i)=>`<option value="${i}">${i+1} — ${v}</option>`).join('');
+ $('level').value=prevLevel;
  $('level').disabled=$('mode').value==='adaptive';
+ const suffix=lang==='id'?' Soal':' Questions';
+ $('questionCountSelect').innerHTML=`<option value="25">25${suffix}</option><option value="35">35${suffix}</option><option value="50">50${suffix}</option>`;
+ $('questionCountSelect').value=prevCount;
 }
 $('mode').addEventListener('change',()=>{
  $('level').disabled=$('mode').value==='adaptive';
  $('modeInfo').textContent=$('mode').value==='adaptive'
  ?translations[lang].modeInfo
- :(lang==='id'?'Mode manual menggunakan soal dari level yang dipilih.':'Manual mode uses questions from your selected level.');
+ :(lang==='id'
+  ?'Mode manual menggunakan soal dari level yang dipilih · Mesin soal mendukung jutaan kombinasi acak.'
+  :'Manual mode uses questions from your selected level · Question engine supports millions of randomized combinations.');
 });
 
 /* SISTEM XP DAN LEVEL STAGE 5 */
@@ -1623,7 +1792,7 @@ function updateHome(){
  let achievements=[];
  if(stats.games>=1)achievements.push(lang==='id'?'🎮 Pemain Pertama':'🎮 First Game');
  if(stats.best>=50)achievements.push(lang==='id'?'⭐ Skor 50+':'⭐ Score 50+');
- if(stats.best>=80)achievements.push(lang==='id'?'🏆 Skor 80+':'🏆 Score 80+');
+ if(stats.best>=150)achievements.push(lang==='id'?'🏆 Skor 150+':'🏆 Score 150+');
  if(stats.streak>=3)achievements.push(lang==='id'?'🔥 Streak 3 Hari':'🔥 3-Day Streak');
  if(stats.total>=500)achievements.push(lang==='id'?'💎 Total 500 Poin':'💎 500 Total Points');
  if(stats.games>=10)achievements.push(lang==='id'?'🚀 10 Permainan':'🚀 10 Games');
@@ -1636,38 +1805,23 @@ function updateHome(){
 /* MEMULAI PERMAINAN */
 function startGame(category){
  daily=false;
- begin(category,BANK[category]);
-}
-function seededRandom(seed){
- let x=seed>>>0;
- return function(){
-  x=(x*1664525+1013904223)>>>0;
-  return x/4294967296;
- };
+ const sessionCount=Math.max(25,Number($('questionCountSelect').value)||DEFAULT_SESSION_COUNT);
+ begin(category,sessionCount,Math.random);
 }
 function startDaily(){
  if(stats.dailyDone===today())return;
  daily=true;
- const seed=Number(today().replaceAll('-',''));
- const random=seededRandom(seed);
- const all=Object.values(BANK).flat();
- const arr=[...all].sort(()=>random()-.5);
- begin('daily',arr.slice(0,10));
+ const seed=Number(today().replaceAll('-',''))^0x9e3779b9;
+ const rng=seededRandom(seed);
+ begin('daily',DAILY_SESSION_COUNT,rng);
 }
-function begin(category,questions){
+function begin(category,count,rng){
  mode=$('mode').value;
  selectedLevel=Number($('level').value);
  adaptiveLevel=selectedLevel;
- let available=[...questions];
+ const levelFilter=(mode==='manual'&&!daily)?selectedLevel:null;
 
- if(mode==='manual'&&!daily){
-  available=available.filter(q=>q.l===selectedLevel);
-  available=shuffle(available).slice(0,8);
- }else{
-  available=shuffle(available).slice(0,daily?10:8);
- }
-
- pool=available.map(q=>({...q,o:[...q.o],oe:[...q.oe]}));
+ pool=buildRandomPool(category,count,levelFilter,rng).map(q=>({...q,o:[...q.o],oe:[...q.oe]}));
  current=0;score=0;correct=0;sessionWrong=[];
  activeCategory=category;
  show('game');
@@ -1759,7 +1913,7 @@ function answer(index,button){
   };
   sessionWrong.push(record);
   stats.wrong.unshift(record);
-  stats.wrong=stats.wrong.slice(0,100);
+  stats.wrong=stats.wrong.slice(0,150);
   save();
  }
 
@@ -1841,7 +1995,7 @@ function finishGame(){
  $('resultDesc').textContent=lang==='id'
   ?`Kamu menyelesaikan ${pool.length} soal.`
   :`You completed ${pool.length} questions.`;
- $('resultMessage').textContent=score>=70
+ $('resultMessage').textContent=score>=Math.ceil(pool.length*10*0.7)
   ?translations[lang].excellent
   :translations[lang].practice;
 
