@@ -10,7 +10,7 @@
 :root{--bg:#0b1020;--panel:#141d32;--panel2:#1b2943;--text:#f5f7ff;--muted:#a8b4cc;--blue:#60a5fa;--purple:#a78bfa;--green:#34d399;--red:#fb7185;--gold:#fbbf24}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(circle at top,#1d2b50 0,#0b1020 48%);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh}
-button,select{font:inherit}
+button,select,input{font:inherit}
 button{cursor:pointer;border:0}
 .wrap{width:min(1100px,92%);margin:auto;padding:28px 0 60px}
 header{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:28px}
@@ -52,9 +52,22 @@ select{background:#101a2d;color:white;border:1px solid #344563;border-radius:10p
 .review-item p{margin:6px 0;color:#d5def0}
 .muted{color:var(--muted)}
 .achievement{display:inline-block;background:#253454;border:1px solid #526b99;border-radius:30px;padding:8px 12px;margin:5px;font-size:13px}
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.profile-card{background:#111c30;border:1px solid #344563;border-radius:14px;padding:16px;min-width:0}
+.profile-card input{width:100%;padding:12px;border-radius:10px;background:#0b1020;color:white;border:1px solid #405171;margin-top:8px}
+.profile-card h2{margin:12px 0 6px}
+.xp-track{height:10px;background:#293957;border-radius:20px;overflow:hidden;margin-top:12px}
+.xp-track div{height:100%;background:linear-gradient(90deg,#60a5fa,#a78bfa);width:0;transition:width .3s}
+.rank-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border-bottom:1px solid #293957}
+.rank-row:last-child{border-bottom:0}
+.rank-left{display:flex;align-items:center;gap:10px;min-width:0}
+.rank-number{font-size:20px;min-width:30px}
+.rank-name{overflow-wrap:anywhere}
+.rank-score{color:var(--gold);white-space:nowrap}
+.xp-note{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5}
 footer{text-align:center;color:#75839e;font-size:12px;margin-top:35px}
 @media(max-width:760px){.grid,.categories{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:480px){.wrap{width:94%;padding-top:18px}.hero{padding:22px}.options{grid-template-columns:1fr}.stat{padding:14px}.stat strong{font-size:22px}}
+@media(max-width:480px){.wrap{width:94%;padding-top:18px}.hero{padding:22px}.options{grid-template-columns:1fr}.stat{padding:14px}.stat strong{font-size:22px}.profile-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -112,6 +125,38 @@ footer{text-align:center;color:#75839e;font-size:12px;margin-top:35px}
   </div>
  </section>
 
+ <!-- PROFIL PEMAIN STAGE 5 -->
+ <section class="panel" style="margin-top:18px">
+  <h2 class="section-title" id="profileTitle">👤 Profil Pemain</h2>
+  <div class="profile-grid">
+   <div class="profile-card">
+    <div class="muted" id="playerNameLabel">Nama Pemain</div>
+    <input id="playerName" maxlength="24" placeholder="Masukkan nama pemain">
+    <h2 id="playerRank">🌱 Pemula</h2>
+    <div class="muted" id="playerXP">0 XP</div>
+    <div class="xp-track"><div id="xpProgress"></div></div>
+    <div class="xp-note" id="xpNext">Mulai bermain untuk mendapatkan XP.</div>
+   </div>
+   <div class="profile-card">
+    <div class="muted" id="totalXPLabel">Total XP</div>
+    <h2 id="profileTotalXP">0</h2>
+    <div class="muted" id="levelPlayerLabel">Level Pemain</div>
+    <h2 id="profileLevel">Level 1</h2>
+    <div class="muted" id="profileGamesLabel">Permainan Selesai</div>
+    <h2 id="profileGames">0</h2>
+   </div>
+  </div>
+  <p class="xp-note" id="xpInfo">Jawaban benar memberikan 15 XP. Terus bermain untuk membuka gelar baru!</p>
+ </section>
+
+ <!-- LEADERBOARD LOKAL -->
+ <section class="panel" style="margin-top:18px">
+  <h2 class="section-title" id="leaderboardTitle">🏆 Papan Peringkat</h2>
+  <p class="muted" id="leaderboardDesc">10 hasil permainan terbaik di perangkat ini.</p>
+  <div id="leaderboard"></div>
+  <p class="xp-note" id="leaderboardNote">Peringkat ini tersimpan di browser perangkat ini, belum tersinkron secara online.</p>
+ </section>
+
  <section class="panel" style="margin-top:18px">
   <h2 class="section-title" id="achTitle">🏆 Pencapaian</h2>
   <div id="achievements"></div>
@@ -154,6 +199,11 @@ footer{text-align:center;color:#75839e;font-size:12px;margin-top:35px}
    <div class="stat"><small id="accuracyLabel">Akurasi</small><strong id="finalAccuracy">0%</strong></div>
   </div>
   <p id="resultMessage"></p>
+  <div class="profile-card" style="margin:18px 0;text-align:left">
+   <div class="muted" id="earnedXPLabel">XP Diperoleh</div>
+   <h2 style="color:var(--gold)" id="earnedXP">+0 XP</h2>
+   <div class="muted" id="newRankMessage"></div>
+  </div>
   <div class="actions" style="justify-content:center">
    <button class="btn primary" onclick="goHome()" id="homeBtn">Kembali ke Beranda</button>
    <button class="btn" onclick="showReview()" id="resultReviewBtn">Review Jawaban</button>
@@ -188,7 +238,10 @@ stats={
  streak:Number(stats.streak)||0,
  lastPlayed:stats.lastPlayed||'',
  dailyDone:stats.dailyDone||'',
- wrong:Array.isArray(stats.wrong)?stats.wrong:[]
+ wrong:Array.isArray(stats.wrong)?stats.wrong:[],
+ xp:Number(stats.xp)||0,
+ playerName:typeof stats.playerName==='string'?stats.playerName:'Player',
+ leaderboard:Array.isArray(stats.leaderboard)?stats.leaderboard:[]
 };
 
 let lang='id';
@@ -205,6 +258,8 @@ let locked=false;
 let daily=false;
 let activeCategory='';
 let sessionWrong=[];
+let earnedXPThisGame=0;
+let previousRankXP=0;
 
 const today=()=>new Date().toLocaleDateString('en-CA');
 function yesterday(){
@@ -408,7 +463,6 @@ const translations={
   reviewBtn:'View Review',quitBtn:'Quit',resultTitle:'Game Complete!',
   scoreLabel:'Score',correctLabel:'Correct',accuracyLabel:'Accuracy',
   homeBtn:'Back to Home',resultReviewBtn:'Review Answers',
-  reviewHomeBtn:'Back',clearReviewBtn:'Clear Review History',
   correct:'✓ Correct! +10 points',wrong:'✗ Not quite.',
   correctAnswer:'Correct answer:',timeOut:'Time is up',
   excellent:'Excellent! Keep it up!',
@@ -446,7 +500,22 @@ function toggleLang(){
  keys.forEach(([id,key])=>setText(id,key));
  updateSelects();
  updateHome();
+ renderProfile();
  if(!$('review').classList.contains('hidden'))renderReview();
+ updateProfileLanguage();
+}
+function updateProfileLanguage(){
+ $('profileTitle').textContent=lang==='id'?'👤 Profil Pemain':'👤 Player Profile';
+ $('playerNameLabel').textContent=lang==='id'?'Nama Pemain':'Player Name';
+ $('playerName').placeholder=lang==='id'?'Masukkan nama pemain':'Enter player name';
+ $('totalXPLabel').textContent=lang==='id'?'Total XP':'Total XP';
+ $('levelPlayerLabel').textContent=lang==='id'?'Level Pemain':'Player Level';
+ $('profileGamesLabel').textContent=lang==='id'?'Permainan Selesai':'Games Completed';
+ $('xpInfo').textContent=lang==='id'?'Setiap jawaban benar memberikan 15 XP. Terus bermain untuk membuka gelar baru!':'Each correct answer earns 15 XP. Keep playing to unlock new titles!';
+ $('leaderboardTitle').textContent=lang==='id'?'🏆 Papan Peringkat':'🏆 Leaderboard';
+ $('leaderboardDesc').textContent=lang==='id'?'10 hasil permainan terbaik di perangkat ini.':'Your 10 best game results on this device.';
+ $('leaderboardNote').textContent=lang==='id'?'Peringkat ini tersimpan di browser perangkat ini, belum tersinkron secara online.':'This leaderboard is stored in this browser and is not synced online.';
+ $('earnedXPLabel').textContent=lang==='id'?'XP Diperoleh':'XP Earned';
 }
 function updateSelects(){
  const t=translations[lang];
@@ -459,6 +528,87 @@ $('mode').addEventListener('change',()=>{
  $('modeInfo').textContent=$('mode').value==='adaptive'
  ?translations[lang].modeInfo
  :(lang==='id'?'Mode manual menggunakan soal dari level yang dipilih.':'Manual mode uses questions from your selected level.');
+});
+
+/* SISTEM XP DAN LEVEL STAGE 5 */
+const RANKS=[
+ {xp:0,id:'Pemula',en:'Beginner',emoji:'🌱'},
+ {xp:100,id:'Cerdas',en:'Smart',emoji:'🧠'},
+ {xp:250,id:'Pintar',en:'Bright',emoji:'⭐'},
+ {xp:500,id:'Jenius',en:'Genius',emoji:'💎'},
+ {xp:900,id:'Master',en:'Master',emoji:'🏅'},
+ {xp:1500,id:'Grand Master',en:'Grand Master',emoji:'👑'},
+ {xp:2500,id:'Legenda',en:'Legend',emoji:'🔥'}
+];
+function getRank(){
+ let rank=RANKS[0];
+ RANKS.forEach(r=>{if(stats.xp>=r.xp)rank=r});
+ return rank;
+}
+function renderProfile(){
+ const name=$('playerName');
+ if(document.activeElement!==name)name.value=stats.playerName||'Player';
+
+ const rank=getRank();
+ const next=RANKS.find(r=>r.xp>stats.xp);
+ const rankIndex=RANKS.indexOf(rank);
+
+ $('playerRank').textContent=rank.emoji+' '+rank[lang];
+ $('playerXP').textContent=stats.xp.toLocaleString()+' XP';
+ $('profileTotalXP').textContent=stats.xp.toLocaleString();
+ $('profileLevel').textContent=(lang==='id'?'Level ':'Level ')+(rankIndex+1);
+ $('profileGames').textContent=stats.games;
+
+ if(next){
+  const progress=((stats.xp-rank.xp)/(next.xp-rank.xp))*100;
+  $('xpProgress').style.width=Math.max(0,Math.min(100,progress))+'%';
+  $('xpNext').textContent=lang==='id'
+   ?`Butuh ${next.xp-stats.xp} XP lagi untuk gelar ${next.id}.`
+   :`${next.xp-stats.xp} more XP to unlock ${next.en}.`;
+ }else{
+  $('xpProgress').style.width='100%';
+  $('xpNext').textContent=lang==='id'?'Selamat! Kamu telah mencapai gelar tertinggi!':'Congratulations! You reached the highest title!';
+ }
+ renderLeaderboard();
+}
+function renderLeaderboard(){
+ const list=$('leaderboard');
+ list.innerHTML='';
+ const rows=Array.isArray(stats.leaderboard)?stats.leaderboard:[];
+ if(!rows.length){
+  const empty=document.createElement('p');
+  empty.className='muted';
+  empty.textContent=lang==='id'?'Belum ada skor. Mulai bermain untuk mengisi papan peringkat!':'No scores yet. Play a game to enter the leaderboard!';
+  list.appendChild(empty);
+  return;
+ }
+ rows.slice(0,10).forEach((r,i)=>{
+  const row=document.createElement('div');
+  row.className='rank-row';
+  const left=document.createElement('div');
+  left.className='rank-left';
+  const number=document.createElement('span');
+  number.className='rank-number';
+  number.textContent=['🥇','🥈','🥉'][i]||('#'+(i+1));
+  const name=document.createElement('strong');
+  name.className='rank-name';
+  name.textContent=r.name||'Player';
+  left.append(number,name);
+  const scoreText=document.createElement('strong');
+  scoreText.className='rank-score';
+  scoreText.textContent=(Number(r.score)||0)+' XP';
+  row.append(left,scoreText);
+  list.appendChild(row);
+ });
+}
+$('playerName').addEventListener('change',()=>{
+ const name=$('playerName').value.trim().slice(0,24);
+ stats.playerName=name||'Player';
+ save();
+ renderProfile();
+});
+$('playerName').addEventListener('keydown',e=>{
+ if(e.key==='Enter')$('playerName').blur();
 });
 
 /* BERANDA DAN PENCAPAIAN */
@@ -481,6 +631,7 @@ function updateHome(){
  $('achievements').innerHTML=achievements.length
   ?achievements.map(a=>`<span class="achievement">${a}</span>`).join('')
   :`<span class="muted">${lang==='id'?'Mainkan game untuk membuka pencapaian!':'Play games to unlock achievements!'}</span>`;
+ renderProfile();
 }
 
 /* MEMULAI PERMAINAN */
@@ -641,12 +792,28 @@ function nextQuestion(){
  renderQuestion();
 }
 
-/* HASIL PERMAINAN */
+/* HASIL PERMAINAN + XP STAGE 5 */
 function finishGame(){
  clearInterval(timer);
+ const oldRank=getRank();
+
  stats.total+=score;
  stats.games++;
  stats.best=Math.max(stats.best,score);
+
+ // XP: 15 XP untuk setiap jawaban benar.
+ earnedXPThisGame=correct*15;
+ stats.xp=(Number(stats.xp)||0)+earnedXPThisGame;
+
+ // Simpan hasil permainan ke leaderboard lokal.
+ stats.leaderboard.push({
+  name:stats.playerName||'Player',
+  score:earnedXPThisGame,
+  date:today(),
+  category:activeCategory
+ });
+ stats.leaderboard.sort((a,b)=>(Number(b.score)||0)-(Number(a.score)||0));
+ stats.leaderboard=stats.leaderboard.slice(0,10);
 
  const d=today();
  if(stats.lastPlayed!==d){
@@ -666,6 +833,12 @@ function finishGame(){
  $('resultMessage').textContent=score>=70
   ?translations[lang].excellent
   :translations[lang].practice;
+
+ $('earnedXP').textContent='+'+earnedXPThisGame+' XP';
+ const newRank=getRank();
+ $('newRankMessage').textContent=newRank.xp>oldRank.xp
+  ?(lang==='id'?'🎉 Selamat! Gelar barumu: ':'🎉 Congratulations! New title: ')+newRank[lang]
+  :(lang==='id'?'Terus kumpulkan XP untuk membuka gelar berikutnya.':'Keep earning XP to unlock your next title.');
 
  show('result');
  updateHome();
@@ -725,6 +898,8 @@ function goHome(){
 /* INISIALISASI */
 updateSelects();
 updateHome();
+updateProfileLanguage();
+renderProfile();
 </script>
 </body>
 </html>
