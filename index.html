@@ -117,6 +117,16 @@ header {
   background: linear-gradient(120deg, #3478f6, #865cf0);
 }
 
+.btn.danger {
+  background: rgba(87, 31, 53, .65);
+  border-color: rgba(251, 113, 133, .35);
+  color: #ffe4e6;
+}
+
+.btn.danger:hover {
+  background: rgba(114, 38, 68, .85);
+}
+
 .btn:disabled {
   opacity: .42;
   cursor: not-allowed;
@@ -469,6 +479,7 @@ input:focus {
   display: flex;
   gap: 11px;
   flex-wrap: wrap;
+  align-items: center;
   margin-top: 20px;
 }
 
@@ -497,6 +508,14 @@ input:focus {
   margin-top: 9px;
   outline: none;
   transition: border-color .2s, box-shadow .2s;
+}
+
+.name-status {
+  min-height: 18px;
+  font-size: 12px;
+  color: var(--green);
+  margin-top: 7px;
+  font-weight: 650;
 }
 
 .profile-card h2 {
@@ -558,9 +577,21 @@ input:focus {
   min-width: 30px;
 }
 
+.rank-meta {
+  min-width: 0;
+}
+
 .rank-name {
+  display: block;
   overflow-wrap: anywhere;
   font-size: 14px;
+}
+
+.rank-sub {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 3px;
 }
 
 .rank-score {
@@ -895,6 +926,7 @@ footer {
    <div class="profile-card">
     <div class="muted" id="playerNameLabel">Nama Pemain</div>
     <input id="playerName" maxlength="24" placeholder="Masukkan nama pemain">
+    <div class="name-status" id="nameStatus"></div>
     <h2 id="playerRank">🌱 Pemula</h2>
     <div class="muted" id="playerXP">0 XP</div>
     <div class="xp-track"><div id="xpProgress"></div></div>
@@ -910,6 +942,9 @@ footer {
    </div>
   </div>
   <p class="xp-note" id="xpInfo">Jawaban benar memberikan 15 XP. Terus bermain untuk membuka gelar baru!</p>
+  <div class="actions">
+   <button class="btn danger" onclick="resetStats()" id="resetStatsBtn">Reset Profil &amp; Skor</button>
+  </div>
  </section>
 
  <!-- LEADERBOARD LOKAL -->
@@ -992,8 +1027,24 @@ footer {
 const $=id=>document.getElementById(id);
 const STORE='otakCerdasStatsV2';
 
+function createDefaultStats(){
+ return {
+  total:0,
+  best:0,
+  games:0,
+  streak:0,
+  lastPlayed:'',
+  dailyDone:'',
+  wrong:[],
+  xp:0,
+  playerName:'Player',
+  leaderboard:[]
+ };
+}
+
 let stats={};
 try{stats=JSON.parse(localStorage.getItem(STORE)||'{}')||{};}catch(e){stats={};}
+const baseStats=createDefaultStats();
 stats={
  total:Number(stats.total)||0,
  best:Number(stats.best)||0,
@@ -1003,7 +1054,7 @@ stats={
  dailyDone:stats.dailyDone||'',
  wrong:Array.isArray(stats.wrong)?stats.wrong:[],
  xp:Number(stats.xp)||0,
- playerName:typeof stats.playerName==='string'?stats.playerName:'Player',
+ playerName:typeof stats.playerName==='string'&&stats.playerName.trim()?stats.playerName.trim().slice(0,24):baseStats.playerName,
  leaderboard:Array.isArray(stats.leaderboard)?stats.leaderboard:[]
 };
 
@@ -1023,6 +1074,7 @@ let activeCategory='';
 let sessionWrong=[];
 let earnedXPThisGame=0;
 let previousRankXP=0;
+let nameStatusTimeout=null;
 
 const today=()=>new Date().toLocaleDateString('en-CA');
 function yesterday(){
@@ -1243,6 +1295,16 @@ const translations={
  }
 };
 
+function getCategoryLabel(cat){
+ if(cat==='daily')return translations[lang].dailyCategory;
+ return ({
+  general:translations[lang].catGeneral,
+  logic:translations[lang].catLogic,
+  math:translations[lang].catMath,
+  word:translations[lang].catWord
+ })[cat]||'';
+}
+
 function setText(id,key){$(id).textContent=translations[lang][key]}
 function toggleLang(){
  lang=lang==='id'?'en':'id';
@@ -1276,6 +1338,7 @@ function updateProfileLanguage(){
  $('levelPlayerLabel').textContent=lang==='id'?'Level Pemain':'Player Level';
  $('profileGamesLabel').textContent=lang==='id'?'Permainan Selesai':'Games Completed';
  $('xpInfo').textContent=lang==='id'?'Setiap jawaban benar memberikan 15 XP. Terus bermain untuk membuka gelar baru!':'Each correct answer earns 15 XP. Keep playing to unlock new titles!';
+ $('resetStatsBtn').textContent=lang==='id'?'Reset Profil & Skor':'Reset Profile & Scores';
  $('leaderboardTitle').textContent=lang==='id'?'🏆 Papan Peringkat':'🏆 Leaderboard';
  $('leaderboardDesc').textContent=lang==='id'?'10 hasil permainan terbaik di perangkat ini.':'Your 10 best game results on this device.';
  $('leaderboardNote').textContent=lang==='id'?'Peringkat ini tersimpan di browser perangkat ini, belum tersinkron secara online.':'This leaderboard is stored in this browser and is not synced online.';
@@ -1354,10 +1417,23 @@ function renderLeaderboard(){
   const number=document.createElement('span');
   number.className='rank-number';
   number.textContent=['🥇','🥈','🥉'][i]||('#'+(i+1));
+
+  const meta=document.createElement('div');
+  meta.className='rank-meta';
+
   const name=document.createElement('strong');
   name.className='rank-name';
   name.textContent=r.name||'Player';
-  left.append(number,name);
+
+  const catLabel=getCategoryLabel(r.category);
+  const subParts=[catLabel,r.date||''].filter(Boolean);
+  const sub=document.createElement('span');
+  sub.className='rank-sub';
+  sub.textContent=subParts.join(' · ');
+
+  meta.append(name,sub);
+  left.append(number,meta);
+
   const scoreText=document.createElement('strong');
   scoreText.className='rank-score';
   scoreText.textContent=(Number(r.score)||0)+' XP';
@@ -1365,15 +1441,41 @@ function renderLeaderboard(){
   list.appendChild(row);
  });
 }
-$('playerName').addEventListener('change',()=>{
- const name=$('playerName').value.trim().slice(0,24);
- stats.playerName=name||'Player';
+function showNameSavedStatus(){
+ const status=$('nameStatus');
+ status.textContent=lang==='id'?'Nama tersimpan ✓':'Name saved ✓';
+ clearTimeout(nameStatusTimeout);
+ nameStatusTimeout=setTimeout(()=>{
+  status.textContent='';
+ },1800);
+}
+function commitPlayerName(){
+ const cleaned=$('playerName').value.trim().slice(0,24);
+ stats.playerName=cleaned||'Player';
+ $('playerName').value=stats.playerName;
  save();
  renderProfile();
-});
+ showNameSavedStatus();
+}
+$('playerName').addEventListener('change',commitPlayerName);
 $('playerName').addEventListener('keydown',e=>{
- if(e.key==='Enter')$('playerName').blur();
+ if(e.key==='Enter'){
+  e.preventDefault();
+  commitPlayerName();
+  $('playerName').blur();
+ }
 });
+function resetStats(){
+ const msg=lang==='id'
+  ?'Hapus semua statistik, XP, riwayat review, dan papan peringkat di perangkat ini?'
+  :'Reset all stats, XP, review history, and leaderboard on this device?';
+ if(!confirm(msg))return;
+ const currentName=stats.playerName||'Player';
+ stats={...createDefaultStats(),playerName:currentName};
+ save();
+ updateHome();
+ if(!$('review').classList.contains('hidden'))renderReview();
+}
 
 /* BERANDA DAN PENCAPAIAN */
 function updateHome(){
@@ -1458,9 +1560,7 @@ function renderQuestion(){
  timeLeft=15;
 
  const item=pool[current];
- $('gameCategory').textContent=activeCategory==='daily'
-  ?translations[lang].dailyCategory
-  :({general:translations[lang].catGeneral,logic:translations[lang].catLogic,math:translations[lang].catMath,word:translations[lang].catWord}[activeCategory]);
+ $('gameCategory').textContent=getCategoryLabel(activeCategory);
 
  $('questionCount').textContent=`${current+1}/${pool.length}`;
  $('progressBar').style.width=(current/pool.length*100)+'%';
