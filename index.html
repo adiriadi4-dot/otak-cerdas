@@ -5,241 +5,335 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10152b">
-<title>OTAK CERDAS</title>
+<title>OTAK CERDAS - Brain Challenge</title>
 <style>
+:root{
+ --bg:#10152b;--card:#1a2340;--blue:#3987ff;
+ --purple:#875bff;--text:#f5f7ff;--muted:#a6b1ce;
+ --border:#303d60;
+}
 *{box-sizing:border-box}
 body{
- margin:0;font-family:Arial,sans-serif;
- background:#10152b;color:white;
- min-height:100vh;padding:20px;
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Inter,Arial,sans-serif;
+ min-height:100vh;
 }
-.container{max-width:650px;margin:auto}
-header{text-align:center;padding:25px 0}
-.logo{font-size:55px}
-h1{font-size:32px;margin:10px 0;color:#79c7ff}
-.subtitle{color:#aab6d5}
-button{
- border:0;border-radius:13px;padding:15px;
- font-size:16px;font-weight:bold;cursor:pointer;
+button{font:inherit;cursor:pointer}
+header{
+ padding:18px 6%;display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid var(--border);
 }
-.language{background:#283454;color:white}
-.card{
- background:#1c2745;padding:22px;
- border-radius:20px;margin:15px 0;
- border:1px solid #354567;
+.brand{font-size:21px;font-weight:900;color:white}
+.brand span{color:#65baff}
+.lang{
+ border:1px solid var(--border);background:var(--card);
+ color:white;padding:10px 15px;border-radius:12px;
 }
-.categories{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.category{
- background:#283b65;color:white;
- min-height:90px;
+.container{max-width:1100px;margin:auto;padding:28px 20px}
+.hero{
+ background:linear-gradient(120deg,#253f79,#513a91);
+ padding:35px;border-radius:25px;
+ display:flex;align-items:center;justify-content:space-between;
+ gap:20px;overflow:hidden;
 }
-.category:hover,.option:hover{background:#315a94}
-.option{
- width:100%;background:#283454;color:white;
- text-align:left;margin:7px 0;
+.hero h1{font-size:clamp(27px,5vw,43px);margin:10px 0}
+.hero p{color:#e0e7ff;line-height:1.6}
+.hero-icon{font-size:100px}
+.tag{
+ display:inline-block;background:#ffffff20;
+ padding:7px 12px;border-radius:20px;font-size:12px;
 }
-.primary{
- width:100%;background:#2878ed;color:white;
- margin-top:15px;
+.stats{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:15px;margin:22px 0;
 }
-.small{color:#aab6d5;font-size:13px}
-#game,#result{display:none}
-#progress{
- height:8px;background:#354567;
- border-radius:10px;overflow:hidden;margin:15px 0
+.stat,.game,.panel{
+ background:var(--card);border:1px solid var(--border);
+ border-radius:18px;padding:20px;
 }
-#bar{height:100%;width:0;background:#42b9ff}
+.stat small{color:var(--muted)}
+.stat strong{display:block;font-size:25px;margin-top:9px}
+h2{font-size:21px}
+.games{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:15px;
+}
+.game{cursor:pointer;transition:.2s}
+.game:hover{transform:translateY(-4px);border-color:var(--blue)}
+.game-icon{font-size:36px}
+.game h3{margin:13px 0 7px}
+.game p{color:var(--muted);font-size:13px;line-height:1.5}
+.play{
+ background:linear-gradient(90deg,var(--blue),var(--purple));
+ color:white;border:0;border-radius:12px;
+ padding:12px 17px;font-weight:bold;
+}
+.game .play{width:100%;margin-top:10px}
+.section-title{display:flex;justify-content:space-between;align-items:center}
+#quiz,#result{display:none}
+.panel{max-width:650px;margin:25px auto}
+.progress{
+ height:8px;background:#35405e;border-radius:10px;
+ overflow:hidden;margin:17px 0;
+}
+.progress div{height:100%;background:#54b5ff;width:0;transition:.3s}
+.question-meta{color:var(--muted);font-size:13px}
+.question{font-size:23px;line-height:1.5}
+.answers{display:grid;gap:10px;margin:20px 0}
+.answer{
+ text-align:left;background:#273453;color:white;
+ border:1px solid var(--border);border-radius:12px;
+ padding:15px;
+}
+.answer:hover{border-color:#65baff}
+.answer.correct{background:#126044;border-color:#29c88b}
+.answer.wrong{background:#6b2938;border-color:#ff718b}
+.answer:disabled{cursor:default}
+.feedback{padding:12px;border-radius:10px;color:#b8d9ff}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.actions button{flex:1}
+.back{
+ background:transparent;border:1px solid var(--border);
+ color:white;padding:12px;border-radius:12px;
+}
+.result{text-align:center;padding:35px 20px}
+.result .big{font-size:65px}
+.result h1{font-size:38px}
+footer{text-align:center;color:var(--muted);padding:35px 10px;font-size:12px}
+@media(min-width:700px){
+ .games{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:520px){
+ .hero{padding:23px}
+ .hero-icon{font-size:60px}
+ .stats{gap:8px}
+ .stat{padding:13px}
+ .stat strong{font-size:20px}
+ .stat small{font-size:11px}
+ .container{padding:20px 14px}
+}
 </style>
 </head>
 <body>
-<div class="container">
 
 <header>
- <div class="logo">🧠</div>
- <h1>OTAK CERDAS</h1>
- <p class="subtitle" id="tagline">
- Asah Otakmu, Jadilah Juara!
- </p>
- <button class="language" onclick="toggleLang()" id="lang">
- 🇬🇧 English
- </button>
+ <div class="brand">🧠 OTAK <span>CERDAS</span></div>
+ <button class="lang" onclick="toggleLanguage()" id="lang">🇬🇧 English</button>
 </header>
 
+<main class="container">
+
 <section id="home">
- <div class="card">
-  <h2 id="welcome">Selamat Datang!</h2>
-  <p id="intro">Pilih permainan dan uji kecerdasanmu.</p>
-  <p class="small" id="best">Rekor terbaik: 0</p>
+ <div class="hero">
+  <div>
+   <span class="tag" id="tag">BRAIN TRAINING PLATFORM</span>
+   <h1 id="headline">Asah Otakmu.<br>Jadilah Juara!</h1>
+   <p id="description">Uji kemampuan, pecahkan tantangan, dan tingkatkan kecerdasanmu setiap hari.</p>
+   <button class="play" onclick="document.getElementById('gamesTitle').scrollIntoView({behavior:'smooth'})" id="startBtn">Mulai Bermain →</button>
+  </div>
+  <div class="hero-icon">🧠</div>
  </div>
 
- <h3 id="choose">Pilih Permainan</h3>
- <div class="categories">
-  <button class="category" onclick="start('general')">🌍<br><span id="c1">Pengetahuan Umum</span></button>
-  <button class="category" onclick="start('logic')">🧩<br><span id="c2">Tebak Logika</span></button>
-  <button class="category" onclick="start('math')">🔢<br><span id="c3">Matematika</span></button>
-  <button class="category" onclick="start('word')">💡<br><span id="c4">Tebak Kata</span></button>
+ <div class="stats">
+  <div class="stat"><small id="scoreLabel">Total Skor</small><strong id="totalScore">0</strong></div>
+  <div class="stat"><small id="bestLabel">Rekor Terbaik</small><strong id="bestScore">0</strong></div>
+  <div class="stat"><small id="playedLabel">Permainan</small><strong id="played">0</strong></div>
+ </div>
+
+ <div class="section-title">
+  <h2 id="gamesTitle">🎮 Pilih Permainan</h2>
+ </div>
+
+ <div class="games">
+  <div class="game" onclick="startGame('general')">
+   <div class="game-icon">🌍</div>
+   <h3 id="g1">Pengetahuan Umum</h3>
+   <p id="d1">Jelajahi ilmu pengetahuan dunia.</p>
+   <button class="play" id="p1">Main Sekarang →</button>
+  </div>
+  <div class="game" onclick="startGame('logic')">
+   <div class="game-icon">🧩</div>
+   <h3 id="g2">Tebak Logika</h3>
+   <p id="d2">Uji kemampuan berpikir dan logikamu.</p>
+   <button class="play" id="p2">Main Sekarang →</button>
+  </div>
+  <div class="game" onclick="startGame('math')">
+   <div class="game-icon">🔢</div>
+   <h3 id="g3">Matematika Cepat</h3>
+   <p id="d3">Tantang kecepatan berhitungmu.</p>
+   <button class="play" id="p3">Main Sekarang →</button>
+  </div>
+  <div class="game" onclick="startGame('word')">
+   <div class="game-icon">💡</div>
+   <h3 id="g4">Tebak Kata</h3>
+   <p id="d4">Uji kosakata dan pengetahuan bahasa.</p>
+   <button class="play" id="p4">Main Sekarang →</button>
+  </div>
  </div>
 </section>
 
-<section id="game" class="card">
- <p class="small" id="categoryName"></p>
- <p id="counter"></p>
- <div id="progress"><div id="bar"></div></div>
- <h2 id="question"></h2>
- <div id="options"></div>
- <p id="feedback"></p>
- <button class="primary" id="next" onclick="nextQuestion()" style="display:none">Lanjut</button>
+<section id="quiz" class="panel">
+ <button class="back" onclick="goHome()" id="back">← Kembali</button>
+ <p class="question-meta" id="category">BRAIN CHALLENGE</p>
+ <div class="progress"><div id="bar"></div></div>
+ <p class="question-meta" id="counter"></p>
+ <h2 class="question" id="question"></h2>
+ <div class="answers" id="answers"></div>
+ <div class="feedback" id="feedback"></div>
+ <button class="play" style="width:100%;display:none" id="next" onclick="nextQuestion()">Berikutnya →</button>
 </section>
 
-<section id="result" class="card">
- <h2 id="resultTitle">Permainan Selesai!</h2>
- <h1 id="score"></h1>
- <p id="message"></p>
- <button class="primary" onclick="home()" id="again">Main Lagi</button>
+<section id="result" class="panel result">
+ <div class="big">🏆</div>
+ <h1 id="finished">Hebat! Permainan Selesai</h1>
+ <p id="resultText">Skor kamu:</p>
+ <h1 id="finalScore">0</h1>
+ <p id="resultMessage"></p>
+ <button class="play" onclick="goHome()" id="homeBtn">Kembali ke Beranda</button>
 </section>
 
-</div>
+</main>
+
+<footer>© 2026 OTAK CERDAS · Train Your Brain, Challenge Your Limits.</footer>
 
 <script>
-let lang="id",index=0,points=0,questions=[];
-let answered=false;
+let language='id',questions=[],current=0,score=0,answered=false;
 
 const bank={
  general:[
- ["Apa ibu kota Indonesia?","Jakarta","Bandung","Surabaya","Medan",0,
- "What is the capital of Indonesia?","Jakarta"],
- ["Planet terbesar di tata surya?","Mars","Jupiter","Venus","Bumi",1,
- "What is the largest planet in our solar system?","Jupiter"],
- ["Hewan tercepat di darat?","Singa","Kuda","Cheetah","Harimau",2,
- "What is the fastest land animal?","Cheetah"]
+ {id:"Apa ibu kota Jepang?",en:"What is the capital of Japan?",a:["Tokyo","Seoul","Beijing","Bangkok"],b:["Tokyo","Seoul","Beijing","Bangkok"],correct:0,ex:"Tokyo adalah ibu kota Jepang."},
+ {id:"Planet terbesar di tata surya?",en:"What is the largest planet in our solar system?",a:["Mars","Jupiter","Venus","Bumi"],b:["Mars","Jupiter","Venus","Earth"],correct:1,ex:"Jupiter adalah planet terbesar."},
+ {id:"Berapa jumlah benua di dunia?",en:"How many continents are there?",a:["5","6","7","8"],b:["5","6","7","8"],correct:2,ex:"Secara umum dikenal tujuh benua."},
+ {id:"Siapa yang menciptakan teori relativitas?",en:"Who developed the theory of relativity?",a:["Newton","Einstein","Darwin","Tesla"],b:["Newton","Einstein","Darwin","Tesla"],correct:1,ex:"Albert Einstein mengembangkan teori relativitas."}
  ],
  logic:[
- ["Lanjutkan pola: 2, 4, 6, 8, ...","9","10","12","14",1,
- "Continue the pattern: 2, 4, 6, 8, ...","10"],
- ["Jika semua burung punya sayap, apakah semua yang punya sayap adalah burung?","Ya","Tidak","Selalu","Tidak tahu",1,
- "If all birds have wings, does everything with wings have to be a bird?","No"],
- ["Angka berikutnya: 1, 1, 2, 3, 5, ...","6","7","8","9",2,
- "Next number: 1, 1, 2, 3, 5, ...","8"]
+ {id:"Lanjutkan pola: 2, 4, 6, 8, ...",en:"Continue the pattern: 2, 4, 6, 8, ...",a:["9","10","12","14"],b:["9","10","12","14"],correct:1,ex:"Pola bertambah dua."},
+ {id:"Lanjutkan pola: 1, 1, 2, 3, 5, ...",en:"Continue the pattern: 1, 1, 2, 3, 5, ...",a:["6","7","8","9"],b:["6","7","8","9"],correct:2,ex:"Deret Fibonacci: 3 + 5 = 8."},
+ {id:"Jika semua kucing adalah hewan, apakah semua hewan adalah kucing?",en:"If all cats are animals, are all animals cats?",a:["Ya","Tidak","Selalu","Mungkin"],b:["Yes","No","Always","Maybe"],correct:1,ex:"Tidak semua hewan adalah kucing."},
+ {id:"Mana yang berbeda: 2, 4, 6, 9?",en:"Which is different: 2, 4, 6, 9?",a:["2","4","6","9"],b:["2","4","6","9"],correct:3,ex:"9 adalah bilangan ganjil."}
  ],
  math:[
- ["12 + 15 = ?","25","26","27","28",2,
- "12 + 15 = ?","27"],
- ["9 × 8 = ?","63","72","81","64",1,
- "9 × 8 = ?","72"],
- ["100 - 37 = ?","53","63","73","67",1,
- "100 - 37 = ?","63"]
+ {id:"12 + 15 = ?",en:"12 + 15 = ?",a:["25","26","27","28"],b:["25","26","27","28"],correct:2,ex:"12 + 15 = 27."},
+ {id:"9 × 8 = ?",en:"9 × 8 = ?",a:["63","72","81","64"],b:["63","72","81","64"],correct:1,ex:"9 × 8 = 72."},
+ {id:"144 ÷ 12 = ?",en:"144 ÷ 12 = ?",a:["10","11","12","14"],b:["10","11","12","14"],correct:2,ex:"144 dibagi 12 adalah 12."},
+ {id:"25% dari 200 adalah?",en:"What is 25% of 200?",a:["25","40","50","75"],b:["25","40","50","75"],correct:2,ex:"25% × 200 = 50."}
  ],
  word:[
- ["Lawan kata 'besar' adalah?","Tinggi","Kecil","Panjang","Lebar",1,
- "The opposite of 'big' is?","Small"],
- ["Sinonim kata 'cerdas' adalah?","Pintar","Malas","Lambat","Lemah",0,
- "A synonym of 'smart' is?","Intelligent"],
- ["Bahasa Inggris 'buku' adalah?","Pen","Table","Book","Chair",2,
- "The English word for 'buku' is?","Book"]
+ {id:"Apa lawan kata 'besar'?",en:"What is the opposite of 'big'?",a:["Tinggi","Kecil","Panjang","Lebar"],b:["Tall","Small","Long","Wide"],correct:1,ex:"Lawan kata besar adalah kecil."},
+ {id:"Apa bahasa Inggris dari 'buku'?",en:"What is the Indonesian word for 'book'?",a:["Meja","Pensil","Buku","Kursi"],b:["Table","Pencil","Buku","Chair"],correct:2,ex:"Book berarti buku."},
+ {id:"Sinonim kata 'cerdas' adalah?",en:"A synonym of 'intelligent' is?",a:["Pintar","Malas","Lambat","Lemah"],b:["Smart","Lazy","Slow","Weak"],correct:0,ex:"Cerdas memiliki arti pintar."},
+ {id:"Apa arti kata 'beautiful'?",en:"What does 'beautiful' mean?",a:["Buruk","Indah","Cepat","Kecil"],b:["Ugly","Beautiful","Fast","Small"],correct:1,ex:"Beautiful berarti indah atau cantik."}
  ]
 };
 
-function toggleLang(){
- lang=lang==="id"?"en":"id";
- document.getElementById("lang").textContent=
- lang==="id"?"🇬🇧 English":"🇮🇩 Indonesia";
- document.getElementById("tagline").textContent=
- lang==="id"?"Asah Otakmu, Jadilah Juara!":"Train Your Brain, Be a Champion!";
- document.getElementById("welcome").textContent=
- lang==="id"?"Selamat Datang!":"Welcome!";
- document.getElementById("intro").textContent=
- lang==="id"?"Pilih permainan dan uji kecerdasanmu.":"Choose a game and test your intelligence.";
- document.getElementById("choose").textContent=
- lang==="id"?"Pilih Permainan":"Choose a Game";
- document.getElementById("c1").textContent=lang==="id"?"Pengetahuan Umum":"General Knowledge";
- document.getElementById("c2").textContent=lang==="id"?"Tebak Logika":"Logic Puzzle";
- document.getElementById("c3").textContent=lang==="id"?"Matematika":"Math Challenge";
- document.getElementById("c4").textContent=lang==="id"?"Tebak Kata":"Word Puzzle";
- document.getElementById("again").textContent=lang==="id"?"Main Lagi":"Play Again";
- document.getElementById("best").textContent=
- (lang==="id"?"Rekor terbaik: ":"Best score: ")+
- (localStorage.best||0);
-}
+const translations={
+ en:{
+ tag:"BRAIN TRAINING PLATFORM",headline:"Train Your Brain.<br>Be a Champion!",
+ description:"Test your skills, solve challenges, and improve your knowledge every day.",
+ startBtn:"Start Playing →",scoreLabel:"Total Score",bestLabel:"Best Record",playedLabel:"Games Played",gamesTitle:"🎮 Choose Your Game",
+ names:["General Knowledge","Logic Puzzle","Math Challenge","Word Puzzle"],
+ desc:["Explore knowledge about the world.","Test your thinking and logic.","Challenge your calculation speed.","Test your vocabulary and language skills."],
+ play:"Play Now →",back:"← Back",next:"Next Question →",finished:"Amazing! Game Completed",
+ resultText:"Your score:",message:"Keep practicing and challenge yourself!",homeBtn:"Back to Home"
+ },
+ id:{
+ tag:"PLATFORM ASAH OTAK",headline:"Asah Otakmu.<br>Jadilah Juara!",
+ description:"Uji kemampuan, pecahkan tantangan, dan tingkatkan kecerdasanmu setiap hari.",
+ startBtn:"Mulai Bermain →",scoreLabel:"Total Skor",bestLabel:"Rekor Terbaik",playedLabel:"Permainan",gamesTitle:"🎮 Pilih Permainan",
+ names:["Pengetahuan Umum","Tebak Logika","Matematika Cepat","Tebak Kata"],
+ desc:["Jelajahi ilmu pengetahuan dunia.","Uji kemampuan berpikir dan logikamu.","Tantang kecepatan berhitungmu.","Uji kosakata dan pengetahuan bahasa."],
+ play:"Main Sekarang →",back:"← Kembali",next:"Berikutnya →",finished:"Hebat! Permainan Selesai",
+ resultText:"Skor kamu:",message:"Terus berlatih dan tingkatkan kemampuanmu!",homeBtn:"Kembali ke Beranda"
+ }
+};
 
-function start(type){
+function updateStats(){
+ document.getElementById('totalScore').textContent=localStorage.total||0;
+ document.getElementById('bestScore').textContent=localStorage.best||0;
+ document.getElementById('played').textContent=localStorage.played||0;
+}
+function toggleLanguage(){
+ language=language==='id'?'en':'id';
+ const t=translations[language];
+ document.documentElement.lang=language;
+ document.getElementById('lang').textContent=language==='id'?'🇬🇧 English':'🇮🇩 Indonesia';
+ ['tag','description','startBtn','scoreLabel','bestLabel','playedLabel','gamesTitle','back','finished','resultText','homeBtn'].forEach(k=>document.getElementById(k).textContent=t[k]);
+ document.getElementById('headline').innerHTML=t.headline;
+ for(let i=0;i<4;i++){
+  document.getElementById('g'+(i+1)).textContent=t.names[i];
+  document.getElementById('d'+(i+1)).textContent=t.desc[i];
+  document.getElementById('p'+(i+1)).textContent=t.play;
+ }
+ document.getElementById('next').textContent=t.next;
+ if(document.getElementById('quiz').style.display==='block')showQuestion();
+ updateStats();
+}
+function startGame(type){
  questions=[...bank[type]].sort(()=>Math.random()-.5);
- index=0;points=0;
- document.getElementById("home").style.display="none";
- document.getElementById("result").style.display="none";
- document.getElementById("game").style.display="block";
- document.getElementById("categoryName").textContent=
- lang==="id"?"Tantangan Otak":"Brain Challenge";
+ current=0;score=0;
+ document.getElementById('home').style.display='none';
+ document.getElementById('result').style.display='none';
+ document.getElementById('quiz').style.display='block';
+ document.getElementById('category').textContent=translations[language].names[['general','logic','math','word'].indexOf(type)];
  showQuestion();
+ window.scrollTo(0,0);
 }
-
 function showQuestion(){
  answered=false;
- let q=questions[index];
- document.getElementById("counter").textContent=
- (lang==="id"?"Pertanyaan ":"Question ")+(index+1)+" / "+questions.length;
- document.getElementById("bar").style.width=
- (index/questions.length*100)+"%";
- document.getElementById("question").textContent=
- lang==="id"?q[0]:q[6];
- document.getElementById("feedback").textContent="";
- document.getElementById("next").style.display="none";
- let labels=lang==="id"?q.slice(1,5):
- [q[7],"Other","Option C","Option D"];
- if(lang==="en"){
-  labels=q.slice(1,5);
-  labels[q[5]]=q[7];
- }
- document.getElementById("options").innerHTML="";
- labels.forEach((answer,i)=>{
-  let b=document.createElement("button");
-  b.className="option";
-  b.textContent=String.fromCharCode(65+i)+". "+answer;
-  b.onclick=()=>check(i);
-  document.getElementById("options").appendChild(b);
+ const q=questions[current];
+ document.getElementById('counter').textContent=(language==='id'?'PERTANYAAN ':'QUESTION ')+(current+1)+' / '+questions.length;
+ document.getElementById('bar').style.width=(current/questions.length*100)+'%';
+ document.getElementById('question').textContent=language==='id'?q.id:q.en;
+ document.getElementById('feedback').textContent='';
+ document.getElementById('next').style.display='none';
+ const answers=document.getElementById('answers');
+ answers.innerHTML='';
+ (language==='id'?q.a:q.b).forEach((answer,i)=>{
+  const btn=document.createElement('button');
+  btn.className='answer';
+  btn.textContent=String.fromCharCode(65+i)+'. '+answer;
+  btn.onclick=()=>checkAnswer(i);
+  answers.appendChild(btn);
  });
 }
-
-function check(choice){
+function checkAnswer(choice){
  if(answered)return;
  answered=true;
- let q=questions[index];
- let correct=choice===q[5];
- if(correct)points+=10;
- document.getElementById("feedback").textContent=
- correct?(lang==="id"?"✅ Benar! +10 poin":"✅ Correct! +10 points"):
- (lang==="id"?"❌ Belum tepat.":"❌ Not quite.");
- document.getElementById("next").style.display="block";
- document.getElementById("next").textContent=
- index===questions.length-1?
- (lang==="id"?"Lihat Hasil":"See Results"):
- (lang==="id"?"Pertanyaan Berikutnya":"Next Question");
+ const q=questions[current];
+ const correct=choice===q.correct;
+ if(correct)score+=10;
+ [...document.querySelectorAll('.answer')].forEach((b,i)=>{
+  b.disabled=true;
+  if(i===q.correct)b.classList.add('correct');
+  else if(i===choice)b.classList.add('wrong');
+ });
+ document.getElementById('feedback').textContent=correct?'✅ '+(language==='id'?'Jawaban benar! +10 poin':'Correct answer! +10 points'):'❌ '+(language==='id'?'Belum tepat.':'Not quite.')+' '+q.ex;
+ document.getElementById('next').style.display='block';
 }
-
 function nextQuestion(){
- index++;
- if(index<questions.length)showQuestion();
- else finish();
+ current++;
+ if(current<questions.length){showQuestion();return;}
+ finishGame();
 }
-
-function finish(){
- document.getElementById("game").style.display="none";
- document.getElementById("result").style.display="block";
- document.getElementById("score").textContent=points+" POINTS";
- document.getElementById("resultTitle").textContent=
- lang==="id"?"Permainan Selesai!":"Game Completed!";
- document.getElementById("message").textContent=
- lang==="id"?"Terus berlatih dan tingkatkan kemampuanmu!":"Keep practicing and improve your skills!";
- let best=Math.max(points,Number(localStorage.best||0));
- localStorage.best=best;
- document.getElementById("best").textContent=
- (lang==="id"?"Rekor terbaik: ":"Best score: ")+best;
+function finishGame(){
+ document.getElementById('quiz').style.display='none';
+ document.getElementById('result').style.display='block';
+ document.getElementById('bar').style.width='100%';
+ document.getElementById('finalScore').textContent=score+' / '+questions.length*10;
+ document.getElementById('resultMessage').textContent=translations[language].message;
+ localStorage.total=Number(localStorage.total||0)+score;
+ localStorage.best=Math.max(score,Number(localStorage.best||0));
+ localStorage.played=Number(localStorage.played||0)+1;
+ updateStats();
+ window.scrollTo(0,0);
 }
-
-function home(){
- document.getElementById("result").style.display="none";
- document.getElementById("home").style.display="block";
+function goHome(){
+ document.getElementById('quiz').style.display='none';
+ document.getElementById('result').style.display='none';
+ document.getElementById('home').style.display='block';
+ updateStats();
+ window.scrollTo(0,0);
 }
-document.getElementById("best").textContent="Rekor terbaik: "+(localStorage.best||0);
+updateStats();
 </script>
 </body>
 </html>
