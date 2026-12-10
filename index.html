@@ -924,7 +924,7 @@ footer {
   <h2 class="section-title" id="dailyTitle">🌟 Tantangan Harian</h2>
   <p id="dailyDesc" class="muted">Selesaikan tantangan hari ini untuk menjaga konsistensi bermain.</p>
   <div class="actions">
-   <button class="btn primary" onclick="startDaily()" id="dailyBtn">Mulai Tantangan Harian</button>
+   <button class="btn primary" onclick="handleDailyClick()" id="dailyBtn">Mulai Tantangan Harian</button>
    <span class="muted" id="dailyStatus"></span>
   </div>
  </section>
@@ -983,7 +983,7 @@ footer {
  <section class="panel" style="margin-top:18px">
   <h2 class="section-title" id="reviewTitle">📚 Review Jawaban Salah</h2>
   <p class="muted" id="reviewDesc">Pelajari kembali soal yang pernah kamu jawab salah.</p>
-  <button class="btn" onclick="showReview()" id="reviewBtn">Lihat Review</button>
+  <button class="btn" onclick="handleReviewClick()" id="reviewBtn">Lihat Review</button>
  </section>
 </main>
 
@@ -1114,10 +1114,19 @@ function openSponsorLink(){
  updateSponsorUI();
  window.open(MONETAG_DIRECT_LINK,'_blank','noopener,noreferrer');
 }
+function handleDailyClick(){
+ if(stats.dailyDone===today())return;
+ openSponsorLink();
+ startDaily();
+}
+function handleReviewClick(){
+ openSponsorLink();
+ showReview();
+}
 function updateSponsorUI(){
  $('sponsorTitle').textContent=lang==='id'?'💎 Bonus & Dukungan Kreator':'💎 Bonus & Creator Support';
  $('sponsorDesc').textContent=lang==='id'
-  ?'Buka tautan sponsor resmi untuk mendukung pengembangan aplikasi dan membuka bonus sesi.'
+  ?'Buka tautan sponsor resmi untuk mendukung pengembangan aplikasi dan mendapatkan bonus sesi.'
   :'Open the official sponsor link to support app development and unlock a session bonus.';
  $('sponsorBtn').textContent=lang==='id'?'Buka Sponsor Monetag':'Open Monetag Sponsor';
  $('resultSponsorBtn').textContent=lang==='id'?'Bonus Sponsor':'Sponsor Bonus';
