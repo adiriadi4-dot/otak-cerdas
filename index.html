@@ -117,6 +117,16 @@ header {
   background: linear-gradient(120deg, #3478f6, #865cf0);
 }
 
+.btn.sponsor {
+  background: linear-gradient(120deg, #0f766e, #2563eb);
+  border: 0;
+  box-shadow: 0 8px 24px rgba(15, 118, 110, .25);
+}
+
+.btn.sponsor:hover {
+  background: linear-gradient(120deg, #14b8a6, #3b82f6);
+}
+
 .btn.danger {
   background: rgba(87, 31, 53, .65);
   border-color: rgba(251, 113, 133, .35);
@@ -919,6 +929,16 @@ footer {
   </div>
  </section>
 
+ <!-- SPONSOR / MONETAG DIRECT LINK -->
+ <section class="panel" style="margin-top:18px">
+  <h2 class="section-title" id="sponsorTitle">💎 Bonus &amp; Dukungan Kreator</h2>
+  <p id="sponsorDesc" class="muted">Buka tautan sponsor resmi untuk mendukung pengembangan aplikasi dan mendapatkan bonus sesi.</p>
+  <div class="actions">
+   <button class="btn sponsor" onclick="openSponsorLink()" id="sponsorBtn">Buka Sponsor Monetag</button>
+   <span class="muted" id="sponsorClicks">Klik sponsor: 0</span>
+  </div>
+ </section>
+
  <!-- PROFIL PEMAIN STAGE 5 -->
  <section class="panel" style="margin-top:18px">
   <h2 class="section-title" id="profileTitle">👤 Profil Pemain</h2>
@@ -1003,6 +1023,7 @@ footer {
    <div class="muted" id="newRankMessage"></div>
   </div>
   <div class="actions" style="justify-content:center">
+   <button class="btn sponsor" onclick="openSponsorLink()" id="resultSponsorBtn">Bonus Sponsor</button>
    <button class="btn primary" onclick="goHome()" id="homeBtn">Kembali ke Beranda</button>
    <button class="btn" onclick="showReview()" id="resultReviewBtn">Review Jawaban</button>
   </div>
@@ -1026,6 +1047,7 @@ footer {
 <script>
 const $=id=>document.getElementById(id);
 const STORE='otakCerdasStatsV2';
+const MONETAG_DIRECT_LINK='https://uplcm.com/4/12443458';
 
 function createDefaultStats(){
  return {
@@ -1038,7 +1060,8 @@ function createDefaultStats(){
   wrong:[],
   xp:0,
   playerName:'Player',
-  leaderboard:[]
+  leaderboard:[],
+  sponsorClicks:0
  };
 }
 
@@ -1055,7 +1078,8 @@ stats={
  wrong:Array.isArray(stats.wrong)?stats.wrong:[],
  xp:Number(stats.xp)||0,
  playerName:typeof stats.playerName==='string'&&stats.playerName.trim()?stats.playerName.trim().slice(0,24):baseStats.playerName,
- leaderboard:Array.isArray(stats.leaderboard)?stats.leaderboard:[]
+ leaderboard:Array.isArray(stats.leaderboard)?stats.leaderboard:[],
+ sponsorClicks:Number(stats.sponsorClicks)||0
 };
 
 let lang='id';
@@ -1083,6 +1107,21 @@ function yesterday(){
 }
 function save(){
  try{localStorage.setItem(STORE,JSON.stringify(stats));}catch(e){}
+}
+function openSponsorLink(){
+ stats.sponsorClicks=(Number(stats.sponsorClicks)||0)+1;
+ save();
+ updateSponsorUI();
+ window.open(MONETAG_DIRECT_LINK,'_blank','noopener,noreferrer');
+}
+function updateSponsorUI(){
+ $('sponsorTitle').textContent=lang==='id'?'💎 Bonus & Dukungan Kreator':'💎 Bonus & Creator Support';
+ $('sponsorDesc').textContent=lang==='id'
+  ?'Buka tautan sponsor resmi untuk mendukung pengembangan aplikasi dan membuka bonus sesi.'
+  :'Open the official sponsor link to support app development and unlock a session bonus.';
+ $('sponsorBtn').textContent=lang==='id'?'Buka Sponsor Monetag':'Open Monetag Sponsor';
+ $('resultSponsorBtn').textContent=lang==='id'?'Bonus Sponsor':'Sponsor Bonus';
+ $('sponsorClicks').textContent=(lang==='id'?'Klik sponsor: ':'Sponsor clicks: ')+(Number(stats.sponsorClicks)||0);
 }
 function shuffle(array){
  const a=[...array];
@@ -1204,7 +1243,6 @@ const wordEntries=[
  {id:'tinggi',en:'tall',oppId:'pendek',oppEn:'short',synId:'menjulang',synEn:'high',distractors:[{id:'ramping',en:'slender'},{id:'tegak',en:'upright'},{id:'landai',en:'gentle'}]},
  {id:'mudah',en:'easy',oppId:'sulit',oppEn:'difficult',synId:'sederhana',synEn:'simple',distractors:[{id:'praktis',en:'practical'},{id:'jelas',en:'clear'},{id:'lancar',en:'smooth'}]},
  {id:'ramah',en:'friendly',oppId:'kasar',oppEn:'rude',synId:'akrab',synEn:'warm',distractors:[{id:'santun',en:'courteous'},{id:'terbuka',en:'open'},{id:'humoris',en:'witty'}]},
- /* KOSAKATA SULIT / TINGKAT LANJUT */
  {id:'ambisius',en:'ambitious',oppId:'apatis',oppEn:'apathetic',synId:'bertekad',synEn:'driven',distractors:[{id:'skeptis',en:'skeptical'},{id:'pragmatis',en:'pragmatic'},{id:'kritis',en:'critical'}]},
  {id:'gigih',en:'persistent',oppId:'mudah menyerah',oppEn:'quit-prone',synId:'ulet',synEn:'tenacious',distractors:[{id:'impulsif',en:'impulsive'},{id:'pasif',en:'passive'},{id:'ragu-ragu',en:'hesitant'}]},
  {id:'skeptis',en:'skeptical',oppId:'mudah percaya',oppEn:'credulous',synId:'bimbang',synEn:'doubtful',distractors:[{id:'optimis',en:'optimistic'},{id:'yakin',en:'confident'},{id:'objektif',en:'objective'}]},
@@ -1225,7 +1263,7 @@ const wordEntries=[
 function buildWordQuestion(index){
  const level=index>=30?Math.min(5,3+(index%3)):(index%6);
  const entry=wordEntries[index%wordEntries.length];
- const type=index%3; // 0: lawan kata, 1: persamaan kata, 2: arti kata
+ const type=index%3;
 
  let qId,qEn,correctId,correctEn,exId,exEn,forbiddenIds;
 
@@ -1414,6 +1452,7 @@ function toggleLang(){
  renderProfile();
  if(!$('review').classList.contains('hidden'))renderReview();
  updateProfileLanguage();
+ updateSponsorUI();
 }
 function updateProfileLanguage(){
  $('profileTitle').textContent=lang==='id'?'👤 Profil Pemain':'👤 Player Profile';
@@ -1559,6 +1598,7 @@ function resetStats(){
  stats={...createDefaultStats(),playerName:currentName};
  save();
  updateHome();
+ updateSponsorUI();
  if(!$('review').classList.contains('hidden'))renderReview();
 }
 
@@ -1765,11 +1805,9 @@ function finishGame(){
  stats.games++;
  stats.best=Math.max(stats.best,score);
 
- // XP: 15 XP untuk setiap jawaban benar.
  earnedXPThisGame=correct*15;
  stats.xp=(Number(stats.xp)||0)+earnedXPThisGame;
 
- // Simpan hasil permainan ke leaderboard lokal.
  stats.leaderboard.push({
   name:stats.playerName||'Player',
   score:earnedXPThisGame,
@@ -1811,6 +1849,7 @@ function finishGame(){
 
  show('result');
  updateHome();
+ updateSponsorUI();
 }
 
 /* REVIEW JAWABAN SALAH */
@@ -1863,12 +1902,14 @@ function goHome(){
  $('timer').classList.remove('urgent');
  show('home');
  updateHome();
+ updateSponsorUI();
 }
 
 /* INISIALISASI */
 updateSelects();
 updateHome();
 updateProfileLanguage();
+updateSponsorUI();
 renderProfile();
 </script>
 </body>
